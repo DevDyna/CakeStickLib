@@ -147,6 +147,8 @@
   "cakesticklib.screen.modifier.overflow.fluid": "§cFluid Modifier already maxed",
   "cakesticklib.screen.modifier.overflow.luck": "§cLuck Modifier already maxed",
   "cakesticklib.screen.modifier.overflow.speed": "§cSpeed Modifier already maxed",
+  "cakesticklib.screen.modifier.preview": "Preview Modifier:",
+  "cakesticklib.screen.modifier.preview.shadow": "§8§oLimited to 4",
   "cakesticklib.screen.modifier.speed": "§7Speed Modifier §7[§f§a%s§7]",
   "cakesticklib.screen.upgrades": "Supported Upgrades:",
   "cakesticklib.tank_interact.empty": "Empty",
