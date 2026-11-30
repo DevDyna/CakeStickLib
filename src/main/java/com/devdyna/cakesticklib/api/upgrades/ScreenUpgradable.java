@@ -26,26 +26,22 @@ public interface ScreenUpgradable {
 
     abstract UpgradeSlotBuilder getSlotBuilder();
 
-    default boolean hideStatsWhenHoldUpgrade() {
-        return false;
+    default boolean showStatsWhenHoldUpgrade() {
+        return true;
     }
 
     abstract <T extends AbstractContainerMenu> T getMenu();
 
-    @Deprecated
+    
     default void renderToolTips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        renderToolTips(graphics, mouseX, mouseY, true);
-    }
-
-    default void renderToolTips(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean enableWhen) {
-
         getSlotBuilder().getAll().forEach((k, v) -> {
-            if (enableWhen)
                 if (v.getPos().test(mouseX, mouseY))
                     // if (v.getItem().isEmpty())
-                    graphics.setComponentTooltipForNextFrame(getFont(), (((hideStatsWhenHoldUpgrade()
+                    graphics.setComponentTooltipForNextFrame(getFont(), (
+                        (showStatsWhenHoldUpgrade()
                             ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
-                            : true)) ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
+                            : true)
+                             ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
 
         });
     }
