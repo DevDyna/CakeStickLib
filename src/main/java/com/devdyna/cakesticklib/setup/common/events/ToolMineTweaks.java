@@ -7,6 +7,7 @@ import com.devdyna.cakesticklib.api.utils.RecipeUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Config;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeRecipe;
+import com.devdyna.cakesticklib.setup.registry.LibRecipeTypes;
 import com.devdyna.cakesticklib.setup.registry.LibTags;
 
 import net.minecraft.world.InteractionHand;
@@ -49,8 +50,8 @@ public class ToolMineTweaks {
                 DurabilityConsumeRecipe saved = null;
 
                 // investigate why it doesn't work correctly
-                for (var holder : RecipeUtils.getRecipesByType(level, h -> h instanceof DurabilityConsumeRecipe)) {
-                    var recipe = (DurabilityConsumeRecipe) holder.value();
+                for (var holder : RecipeUtils.getRecipesByType(level, LibRecipeTypes.DURABILITY_USE.getType())) {
+                    var recipe = holder.value();
 
                     if (recipe.getInput().test(input, level) && recipe.getInput().isTool(item)
                             && recipe.matches(input, level)) {
