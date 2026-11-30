@@ -3,9 +3,9 @@ package com.devdyna.cakesticklib.api.gui;
 import java.util.List;
 import java.util.function.Function;
 
-import com.devdyna.cakesticklib.api.aspect.logic.EnergyBlock;
-import com.devdyna.cakesticklib.api.aspect.logic.ItemStorageBlock;
-import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ItemStorageBlock;
+import com.devdyna.cakesticklib.api.attachments.blockentity.MenuProvider;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ResourceRestricted;
 import com.devdyna.cakesticklib.api.primitive.Range;
 import com.devdyna.cakesticklib.api.utils.SlotBuilder;
 import com.devdyna.cakesticklib.api.utils.SlotBuilder.ResourceType;
@@ -38,7 +38,7 @@ public abstract class BaseMenu extends AbstractContainerMenu {
     }
 
     public int MACHINE_SLOT = 0;
-    public ContainerData energyData;
+    public ContainerData data;
     public List<Integer> inputSlotIndex;
     public List<Integer> outputSlotIndex;
     public BlockMenuType type;
@@ -61,10 +61,10 @@ public abstract class BaseMenu extends AbstractContainerMenu {
             this.container = new SimpleContainer(MACHINE_SLOT);
         }
 
-        if (blockEntity instanceof EnergyBlock enel) {
-            energyData = enel.getContainerData();
-            if (enel != null)
-                addDataSlots(energyData);
+        if (blockEntity instanceof MenuProvider m) {
+            data = m.getContainerData();
+            if (m != null && m.getContainerData() != null)
+                addDataSlots(data);
         }
     }
 

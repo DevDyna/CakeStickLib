@@ -2,7 +2,7 @@ package com.devdyna.cakesticklib.api.aspect.templates;
 
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.aspect.logic.AreaOfEffect;
+import com.devdyna.cakesticklib.api.attachments.blockentity.AreaOfEffect;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;

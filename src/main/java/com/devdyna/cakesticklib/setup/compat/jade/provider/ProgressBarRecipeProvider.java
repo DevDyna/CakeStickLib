@@ -6,8 +6,8 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.TickerDelay;
-import com.devdyna.cakesticklib.api.aspect.logic.TickerDelay.TimerStyle;
+import com.devdyna.cakesticklib.api.attachments.blockentity.TickerDelay;
+import com.devdyna.cakesticklib.api.attachments.blockentity.TickerDelay.TimerStyle;
 import com.devdyna.cakesticklib.api.utils.ColorUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 

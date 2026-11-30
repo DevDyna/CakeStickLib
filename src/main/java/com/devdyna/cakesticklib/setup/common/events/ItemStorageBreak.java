@@ -1,6 +1,6 @@
 package com.devdyna.cakesticklib.setup.common.events;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ItemStorageBlock;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ItemStorageBlock;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;

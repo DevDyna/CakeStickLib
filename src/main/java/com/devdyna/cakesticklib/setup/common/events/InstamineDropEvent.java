@@ -1,6 +1,6 @@
 package com.devdyna.cakesticklib.setup.common.events;
 
-import com.devdyna.cakesticklib.api.aspect.logic.InstamineHandler;
+import com.devdyna.cakesticklib.api.attachments.item.InstamineHandler;
 import com.devdyna.cakesticklib.api.utils.LootTableHelper;
 
 import net.minecraft.server.level.ServerLevel;

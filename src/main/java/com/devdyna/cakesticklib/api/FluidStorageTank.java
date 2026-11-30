@@ -1,7 +1,7 @@
 package com.devdyna.cakesticklib.api;
 
-import com.devdyna.cakesticklib.api.aspect.logic.SimpleFluidStorage;
-import com.devdyna.cakesticklib.api.aspect.logic.SynchedClient;
+import com.devdyna.cakesticklib.api.attachments.blockentity.SimpleFluidStorage;
+import com.devdyna.cakesticklib.api.attachments.blockentity.SynchedClient;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.block.entity.BlockEntity;

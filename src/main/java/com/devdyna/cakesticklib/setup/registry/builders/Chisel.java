@@ -1,6 +1,6 @@
 package com.devdyna.cakesticklib.setup.registry.builders;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ItemResourceDecorated;
+import com.devdyna.cakesticklib.api.attachments.item.ItemResourceDecorated;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.registry.LibComponents;
 

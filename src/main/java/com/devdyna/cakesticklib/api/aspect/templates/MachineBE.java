@@ -2,10 +2,10 @@ package com.devdyna.cakesticklib.api.aspect.templates;
 
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.aspect.logic.AreaOfEffect;
-import com.devdyna.cakesticklib.api.aspect.logic.EnergyBlock;
-import com.devdyna.cakesticklib.api.aspect.logic.SimpleFluidStorage;
 import com.devdyna.cakesticklib.api.aspect.templates.storage.item.BEStorage;
+import com.devdyna.cakesticklib.api.attachments.blockentity.AreaOfEffect;
+import com.devdyna.cakesticklib.api.attachments.blockentity.EnergyBlock;
+import com.devdyna.cakesticklib.api.attachments.blockentity.SimpleFluidStorage;
 
 import net.minecraft.core.HolderLookup.Provider;
 

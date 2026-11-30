@@ -1,8 +1,8 @@
 package com.devdyna.cakesticklib.api;
 
-import com.devdyna.cakesticklib.api.aspect.logic.EnergyBlock;
-import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
-import com.devdyna.cakesticklib.api.aspect.logic.SimpleFluidStorage;
+import com.devdyna.cakesticklib.api.attachments.blockentity.EnergyBlock;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ResourceRestricted;
+import com.devdyna.cakesticklib.api.attachments.blockentity.SimpleFluidStorage;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 
 import net.minecraft.world.level.block.Block;

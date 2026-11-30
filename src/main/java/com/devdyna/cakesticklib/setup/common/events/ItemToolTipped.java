@@ -3,8 +3,8 @@ package com.devdyna.cakesticklib.setup.common.events;
 import static com.devdyna.cakesticklib.CakeStickLib.MODULE_ID;
 
 import com.devdyna.cakesticklib.api.ToolTipHelper;
-import com.devdyna.cakesticklib.api.aspect.logic.BlockItemKeeper;
-import com.devdyna.cakesticklib.api.aspect.logic.EffectItem;
+import com.devdyna.cakesticklib.api.attachments.block.BlockItemKeeper;
+import com.devdyna.cakesticklib.api.attachments.item.EffectItem;
 import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeComponents.UpgradeType;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.DirectionalModifier;

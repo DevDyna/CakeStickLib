@@ -1,6 +1,6 @@
 package com.devdyna.cakesticklib.api.client;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ItemResourceDecorated;
+import com.devdyna.cakesticklib.api.attachments.item.ItemResourceDecorated;
 import com.devdyna.cakesticklib.api.utils.x;
 
 import net.minecraft.client.gui.Font;

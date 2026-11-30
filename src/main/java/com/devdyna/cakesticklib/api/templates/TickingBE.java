@@ -1,6 +1,6 @@
 package com.devdyna.cakesticklib.api.templates;
 
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
+import com.devdyna.cakesticklib.api.attachments.blockentity.Tickable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
