@@ -3,10 +3,10 @@ package com.devdyna.cakesticklib.api.upgrades.modifiers;
 import java.util.List;
 import java.util.Optional;
 
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors.Modifiers;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeComponents;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeComponents.UpgradeType;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier;
+import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.setup.registry.LibComponents;
 
 import net.minecraft.world.item.ItemStack;
@@ -112,10 +112,10 @@ public class ModifierUtils {
 
     public static String getColoredTip(boolean condition, boolean fallback, boolean positivity) {
         return fallback
-                ? Modifiers.NEUTRAL
+                ? TipColors.Modifiers.NEUTRAL
                 : (condition
-                        ? (Modifiers.POSITIVE + (positivity ? "+" : ""))
-                        : (Modifiers.NEGATIVE + (positivity ? "" : "+")));
+                        ? (TipColors.Modifiers.POSITIVE + (positivity ? "+" : ""))
+                        : (TipColors.Modifiers.NEGATIVE + (positivity ? "" : "+")));
     }
 
 }

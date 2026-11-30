@@ -3,7 +3,7 @@ package com.devdyna.cakesticklib.api.datagen;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
-
+@Deprecated
 public class LangUtils {
 
     public class TipColors {

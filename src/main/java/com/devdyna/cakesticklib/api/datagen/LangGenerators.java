@@ -55,6 +55,7 @@ public interface LangGenerators {
     }
 
     // TODO rework or remove entirely moving to x.name
+    @Deprecated
     default String named(DeferredHolder<?, ?> b) {
 
         StringBuilder result = new StringBuilder();

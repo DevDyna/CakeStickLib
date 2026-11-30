@@ -6,9 +6,9 @@ import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.api.attachments.blockentity.TickerDelay;
 import com.devdyna.cakesticklib.api.attachments.blockentity.TickerDelay.TimerStyle;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
 import com.devdyna.cakesticklib.api.utils.StringUtil;
 import com.devdyna.cakesticklib.api.utils.TimeUtil;
+import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.x;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
