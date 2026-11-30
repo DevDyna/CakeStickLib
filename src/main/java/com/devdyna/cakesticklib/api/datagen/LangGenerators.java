@@ -54,7 +54,6 @@ public interface LangGenerators {
         add(getModId() + ".configuration." + key, display);
     }
 
-    // TODO rework or remove entirely moving to x.name
     @Deprecated
     default String named(DeferredHolder<?, ?> b) {
 
