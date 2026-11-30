@@ -42,15 +42,19 @@ public interface LangGenerators {
         addConfigEntry(key, display);
     }
 
+    default <T extends ConfigValue<?>> void addConfigKey(int deep, T key, String display) {
+        addConfigEntry(key.getPath().get(deep), display);
+    }
+
     default <T extends ConfigValue<?>> void addConfigKey(T key, String display) {
-        addConfigEntry(key.getPath().get(1), display);
+        addConfigKey(1,key, display);
     }
 
     default void addConfigEntry(String key, String display) {
         add(getModId() + ".configuration." + key, display);
     }
 
-    //TODO rework or remove entirely moving to x.name
+    // TODO rework or remove entirely moving to x.name
     default String named(DeferredHolder<?, ?> b) {
 
         StringBuilder result = new StringBuilder();
