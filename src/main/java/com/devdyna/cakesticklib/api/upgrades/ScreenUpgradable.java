@@ -42,10 +42,10 @@ public interface ScreenUpgradable {
         getSlotBuilder().getAll().forEach((k, v) -> {
             if (enableWhen)
                 if (v.getPos().test(mouseX, mouseY))
-                    if (v.getItem().isEmpty())
-                        graphics.setComponentTooltipForNextFrame(getFont(), (((hideStatsWhenHoldUpgrade()
-                                ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
-                                : true)) ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
+                    // if (v.getItem().isEmpty())
+                    graphics.setComponentTooltipForNextFrame(getFont(), (((hideStatsWhenHoldUpgrade()
+                            ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
+                            : true)) ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
 
         });
     }
