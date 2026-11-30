@@ -25,7 +25,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         @Override
         protected void addTranslations() {
 
-                //core
+                // core
                 LibFluids.zFluidTypes.getEntries()
                                 .forEach(f -> addFluid(f.get(), x.name(f).replace(" Type", "")));
                 LibItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.name(i)));
@@ -213,7 +213,6 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.recipe.item_replace.remainder", "Replaced with %s");
                 add(MODULE_ID + ".jei.recipe.durability_consume", "Consume %s durability");
 
-               
                 // jade related
                 add(MODULE_ID + ".jade.textual_delay.time.left",
                                 TipColors.LIGHT_GRAY + "Crafting" + TipColors.LIGHT_GRAY + " : " + TipColors.WHITE
@@ -244,12 +243,10 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".gui.tip.scroll.up", TipColors.GRAY + TipColors.ITALIC + "<Scroll up>");
                 add(MODULE_ID + ".gui.tip.scroll.down", TipColors.GRAY + TipColors.ITALIC + "<Scroll down>");
 
+                // advancements
 
-                //advancements
-
-                //TODO IMP : same as config?
                 advKey("cake_stick", "The cake is(n't) a lie!", "The Cake stick is right!");
-                 advKey("wrought_iron_ingot", "One shade of gray", "Combine some carbon dust with an iron ingot");
+                advKey("wrought_iron_ingot", "One shade of gray", "Combine some carbon dust with an iron ingot");
                 advKey("steel_ingot", "Steel!", "Smelt on a blast furnace a wrought iron ingot");
                 advKey("chisel", "StoneCutter on a Stick", "Craft a chisel to craft in-world stonecutting recipes");
                 advKey("glass_cutter", "Cut off from the origin", "Craft a glass cutter to insta-mine glass blocks");
@@ -262,14 +259,12 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 advKey("wrench", "You spin me round", "Craft a wrench to cycle blockstates of clicked blocks");
                 advKey("upgrades", "Let's mod it!", "Obtain some upgrades");
                 advKey("_oil", "Oil Oil Ear?!", "Craft a coil , a foil and a gear...");
-               
+
                 advKey("saw", "Cut in half", "Craft a saw");
                 advKey("dynamite", "Kaboom?", "Craft some dynamites");
-               
-                advKey("wooden_crook", "Ex Nihilo mentioned!", "Craft a wooden crook to increase your sapling drop rate");
 
-
-
+                advKey("wooden_crook", "Ex Nihilo mentioned!",
+                                "Craft a wooden crook to increase your sapling drop rate");
 
         }
 
