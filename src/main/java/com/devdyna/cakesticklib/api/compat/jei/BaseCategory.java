@@ -3,8 +3,11 @@ package com.devdyna.cakesticklib.api.compat.jei;
 import org.jetbrains.annotations.Nullable;
 
 import com.devdyna.cakesticklib.api.primitive.Size;
+import com.devdyna.cakesticklib.api.utils.x;
+
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -28,11 +31,34 @@ public abstract class BaseCategory<T> implements IRecipeCategory<T> {
 
     protected final ImageJei backgroundImage;
 
+    protected IDrawableAnimated arrow;
+
     public BaseCategory(IGuiHelper h) {
         this.helper = h;
         this.backgroundImage = ImageJei.of()
                 .rl(this.setBackGround())
                 .size(this.getWidth(), this.getHeight());
+        this.arrow = helper
+                .drawableBuilder(getArrowSprite(),
+                        0, 0, getArrowSize().getX(), getArrowSize().getY())
+                .setTextureSize(getArrowSize().getX(), getArrowSize().getY())
+                .buildAnimated(getArrowSpeed(),
+                        IDrawableAnimated.StartDirection.LEFT, false);
+    }
+
+    public Identifier getArrowSprite() {
+        return x.mcLoc("textures/gui/sprites/container/furnace/burn_progress.png");
+    }
+
+    public Size getArrowSize() {
+        return Size.of(24, 16);
+    }
+
+    /**
+     * ticks based
+     */
+    public int getArrowSpeed() {
+        return 60;
     }
 
     @Override
@@ -94,12 +120,23 @@ public abstract class BaseCategory<T> implements IRecipeCategory<T> {
     public void draw(T recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX,
             double mouseY) {
         background(guiGraphics);
+        if (enableAnimatedArrow())
+            arrow.draw(guiGraphics, getRecipeArrowXY().getX(), getRecipeArrowXY().getY());
+
     }
 
     public void drawCenteredString(GuiGraphicsExtractor pGuiGraphics, Font font, Component text, int x, int y,
             int color, boolean dropShadow) {
         var f = text.getVisualOrderText();
         pGuiGraphics.text(font, f, x - font.width(f) / 2, y, color, dropShadow);
+    }
+
+    public Size getRecipeArrowXY() {
+        return Size.of(29, 22);
+    }
+
+    public boolean enableAnimatedArrow() {
+        return false;
     }
 
 }
