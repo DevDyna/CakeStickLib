@@ -613,4 +613,77 @@ public class x {
         return x.getItem(f.apply(x.rl(b)));
     }
 
+    public static String display(String s) {
+        var sb = new StringBuilder();
+
+        for (var word : s.split("_")) {
+            if (word.isEmpty())
+                continue;
+
+            if (!sb.isEmpty())
+                sb.append(' ');
+
+            sb.append(Character.toUpperCase(word.charAt(0)))
+                    .append(word.substring(1));
+        }
+
+        return sb.toString();
+    }
+
+    public static String display(TagKey<?> i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(DeferredHolder<?, ?> i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Item i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Fluid i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(ItemStack i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Block i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(BlockState i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(ItemStackTemplate i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(FluidStackTemplate i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(ItemLike i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Ingredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(SizedIngredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(FluidIngredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(SizedFluidIngredient i) {
+        return x.display(x.name(i));
+    }
+
 }

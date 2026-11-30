@@ -54,6 +54,7 @@ public class StringUtil {
         return CHARS.charAt(r.nextInt(CHARS.length()));
     }
 
+    @Deprecated
     public static String formatToDisplay(String input) {
         StringBuilder sb = new StringBuilder();
 

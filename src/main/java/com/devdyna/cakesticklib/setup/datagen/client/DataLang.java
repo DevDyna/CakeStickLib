@@ -27,11 +27,11 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 // core
                 LibFluids.zFluidTypes.getEntries()
-                                .forEach(f -> addFluid(f.get(), x.name(f).replace(" Type", "")));
-                LibItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.name(i)));
-                LibBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, x.name(b)));
+                                .forEach(f -> addFluid(f.get(), x.display(f).replace(" Type", "")));
+                LibItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.display(i)));
+                LibBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, x.display(b)));
 
-                LibEntities.zEntities.getEntries().forEach(e -> addEntityType(e, x.name(e)));
+                LibEntities.zEntities.getEntries().forEach(e -> addEntityType(e, x.display(e)));
 
                 // jei aliases
                 add(JEIAliasesHelper.Alias.HOPPER, "Hopper");
@@ -125,7 +125,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                 LibItems.zBlockItem)
                                 .stream()
                                 .map(DeferredRegister.Items::getEntries)
-                                .forEach(c -> c.forEach(i -> addItem(i, x.name(i))));
+                                .forEach(c -> c.forEach(i -> addItem(i, x.display(i))));
 
                 add(MODULE_ID + ".wooden_crook.tip", TipColors.ITEM_TOOLTIP + "Increase the chance to obtain saplings");
                 add(MODULE_ID + ".dynamite.tip", TipColors.ITEM_TOOLTIP + "Mining friendly explosive");
