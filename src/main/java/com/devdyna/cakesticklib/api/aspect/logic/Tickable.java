@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 // RIP TickingBE 2025-2026
-
+@Deprecated
 public interface Tickable {
 
     public static <BE extends BlockEntity> void compute(Level level, BlockPos pos, BlockState state, BE t) {

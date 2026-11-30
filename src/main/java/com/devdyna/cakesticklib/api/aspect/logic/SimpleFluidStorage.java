@@ -11,7 +11,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
  * <br/>
  * <br/>
  * It doesn't restrict IO , for that you need to use {@link RestrictedFluidStorage}
- */
+ */@Deprecated
 public interface SimpleFluidStorage {
 
     FluidStacksResourceHandler getFluidStorage();

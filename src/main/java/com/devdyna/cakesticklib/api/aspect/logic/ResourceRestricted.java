@@ -22,7 +22,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  * the nature of the handlers!<br/>
  * <br/>
  * See {@link SynchedClient} and {@link SynchedBlockEntity}
- */
+ */@Deprecated
 public class ResourceRestricted {
 
     public static interface Item extends ItemStorageBlock {

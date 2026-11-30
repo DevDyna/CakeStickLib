@@ -13,7 +13,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
-
+@Deprecated
 public interface BucketInteraction {
 
     default InteractionResult executeWhenEmpty(ItemStack stack, BlockState state, Level level, BlockPos pos,

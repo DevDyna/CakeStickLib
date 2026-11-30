@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
-
+@Deprecated
 public interface BlockItemKeeper {
 
     abstract List<ItemStack> getDrops(BlockState state, Builder builder);

@@ -2,7 +2,7 @@ package com.devdyna.cakesticklib.api.aspect.logic;
 
 import net.minecraft.world.inventory.ContainerData;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-
+@Deprecated
 public interface EnergyBlock {
 
     //TODO verify if can be deprecated
