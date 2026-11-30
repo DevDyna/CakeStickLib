@@ -43,9 +43,12 @@ public class ToolMineTweaks {
 
                 var input = CraftingInput.of(2, 1, List.of(item, x.item(block)));
 
+                // TODO DURABILITY BUG
+                // also see below
+
                 DurabilityConsumeRecipe saved = null;
 
-                // TODO investigate why it doesn't work correctly
+                // investigate why it doesn't work correctly
                 for (var holder : RecipeUtils.getRecipesByType(level, h -> h instanceof DurabilityConsumeRecipe)) {
                     var recipe = (DurabilityConsumeRecipe) holder.value();
 
@@ -62,7 +65,7 @@ public class ToolMineTweaks {
 
                 var result = saved.getResult();
 
-                //TODO doesn't work correctly (maybe it is ignored?)
+                // doesn't work correctly (maybe it is ignored?)
                 item.hurtAndBreak(saved.getInput().getDurability(), (LivingEntity) entity, InteractionHand.MAIN_HAND);
 
                 drops = drops.stream().map(e -> {
