@@ -79,6 +79,9 @@ public interface ScreenUpgradable {
         var item = getItem().get();
         List<Component> result = new ArrayList<>();
 
+        result.add(Component.translatable(MODULE_ID + ".screen.modifier.preview"));
+        result.add(Component.translatable(MODULE_ID + ".screen.modifier.preview.shadow"));
+
         for (var upgrade : validUpgrades())
             if (ModifierUtils.has(item, upgrade))
                 result.add(defineOverflow(upgrade)

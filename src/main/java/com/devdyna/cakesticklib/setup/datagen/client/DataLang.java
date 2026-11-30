@@ -229,6 +229,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jade.hold.shift", TipColors.ITEM_TOOLTIP + "Hold [" + TipColors.YELLOW + "Shift"
                                 + TipColors.ITEM_TOOLTIP + "] to see more details");
 
+                add(MODULE_ID + ".screen.modifier.preview", "Preview Modifier:");
+                add(MODULE_ID + ".screen.modifier.preview.shadow", TipColors.GRAY + TipColors.ITALIC +"Limited to 4");
+
                 add(MODULE_ID + ".screen.modifier.overflow.energy",
                                 TipColors.RED + "Energy Modifier already maxed");
                 add(MODULE_ID + ".screen.modifier.overflow.speed",
