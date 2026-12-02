@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -699,6 +700,14 @@ public class x {
 
         public static ResourceKey<LootTable> loot(Identifier rl) {
             return key(Registries.LOOT_TABLE, rl);
+        }
+
+        public static ResourceKey<Recipe<?>> recipe(String mod, String path) {
+            return recipe(x.rl(mod, path));
+        }
+
+        public static ResourceKey<Recipe<?>> recipe(Identifier rl) {
+            return key(Registries.RECIPE, rl);
         }
     }
 
