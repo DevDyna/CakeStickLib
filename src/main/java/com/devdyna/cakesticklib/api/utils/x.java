@@ -6,6 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet.Named;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
@@ -684,6 +686,20 @@ public class x {
 
     public static String display(SizedFluidIngredient i) {
         return x.display(x.name(i));
+    }
+
+    public static <T> ResourceKey<T> key(ResourceKey<Registry<T>> lootTable, Identifier rl) {
+        return ResourceKey.create(lootTable, rl);
+    }
+
+    public static class key {
+        public static ResourceKey<LootTable> loot(String mod, String path) {
+            return loot(x.rl(mod, path));
+        }
+
+        public static ResourceKey<LootTable> loot(Identifier rl) {
+            return key(Registries.LOOT_TABLE, rl);
+        }
     }
 
 }
