@@ -1,13 +1,14 @@
 {
   "type": "cakesticklib:durability_use",
   "items": [
-    "#c:gems/amethyst"
+    "minecraft:amethyst_block"
   ],
   "mode": {
-    "damage": 1,
+    "damage": 4,
     "tool": "cakesticklib:hammer"
   },
   "result": {
+    "count": 4,
     "id": "cakesticklib:amethyst_dust"
   }
 }
