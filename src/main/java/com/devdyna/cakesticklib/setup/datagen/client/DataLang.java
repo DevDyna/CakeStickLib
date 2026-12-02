@@ -140,9 +140,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.copper_oxidation", "Copper Oxidation Info");
                 add(MODULE_ID + ".jei.strippable", "Block Strippable Info");
 
-                add(MODULE_ID + ".jei.patina_drop",
-                                TipColors.ITEM_TOOLTIP + "Drop " + TipColors.WHITE + "0-2" + TipColors.ITEM_TOOLTIP
-                                                + " items every scrape");
+                // add(MODULE_ID + ".jei.patina_drop",
+                //                 TipColors.ITEM_TOOLTIP + "Drop " + TipColors.WHITE + "0-2" + TipColors.ITEM_TOOLTIP
+                //                                 + " items every scrape");
 
                 // upgrades
 
@@ -190,7 +190,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 addConfigKey(Config.HARVESTABLE_ACTION, "Harvestable Action");
                 addConfigKey(Config.TREE_CUTTING_LIMIT, "Tree Cutting Limit");
                 addConfigKey(Config.ENDER_EYE_RETURN_EVENT, "Eye of Ender Event");
-                addConfigKey(Config.PATINA_DROP_EVENT, "Patina drop");
+                addConfigKey(Config.COPPER_SCRAPPING_EVENT, "Copper Scrapping drop");
+                addConfigKey(Config.WOOD_STRIPPABLE_EVENT, "Wood Stripping drop");
                 addConfigKey(Config.REDSTONE_ACID_EVENT, "Redstone Acid use");
                 addConfigKey(Config.HONEY_SOLUTION_EVENT, "Honey Solution use");
                 addConfigKey(Config.CROOK_DROP_EVENT, "Crook Item Event");

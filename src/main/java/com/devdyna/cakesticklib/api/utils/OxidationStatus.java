@@ -1,6 +1,5 @@
-package com.devdyna.cakesticklib.setup.common.recipes.oxidation;
+package com.devdyna.cakesticklib.api.utils;
 
-import com.devdyna.cakesticklib.api.utils.x;
 import com.mojang.serialization.Codec;
 
 import io.netty.buffer.ByteBuf;

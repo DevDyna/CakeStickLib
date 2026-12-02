@@ -9,11 +9,10 @@ import java.util.concurrent.CompletableFuture;
 import com.devdyna.cakesticklib.api.datagen.RecipeGenerators;
 import com.devdyna.cakesticklib.api.primitive.BigMap;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier.UseType;
+import com.devdyna.cakesticklib.api.utils.OxidationStatus;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.common.recipes.item_replace.ReplaceItemBuilder;
 import com.devdyna.cakesticklib.setup.common.recipes.jei_modifier.JeiModiferRecipeBuilder;
-import com.devdyna.cakesticklib.setup.common.recipes.oxidation.CopperOxidationBuilder;
-import com.devdyna.cakesticklib.setup.common.recipes.oxidation.OxidationStatus;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeBuilder;
 import com.devdyna.cakesticklib.setup.common.recipes.upgrade_application.UpgradeApplicationBuilder;
 import com.devdyna.cakesticklib.setup.registry.*;
@@ -38,6 +37,12 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
         @Override
         protected void buildRecipes() {
 
+                JeiModiferRecipeBuilder.of(registries)
+                                .scrapping(OxidationStatus.SCRAPPING)
+                                .outputChance(LibItems.PATINA.get(), 0.75f)
+                                .unlockedBy()
+                                .save(output);
+
                 ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD, LibItems.CAKE_STICK.get())
                                 .pattern(" C")
                                 .pattern("S ")
@@ -59,30 +64,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .requires(Items.HONEYCOMB)
                                 .requires(Items.DANDELION)
                                 .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.OXIDIZING)
-                                .catalyst(LibTags.Items.OXIDIZER)
-                                .unlockedBy()
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.WAXING)
-                                .catalyst(LibTags.Items.WAXING)
-                                .unlockedBy()
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.SCRAPPING)
-                                .catalyst(ItemTags.AXES)
-                                .unlockedBy()
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.UNWAXING)
-                                .catalyst(ItemTags.AXES)
-                                .unlockedBy()
                                 .save(output);
 
                 ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, LibItems.CHISEL.get())
@@ -797,13 +778,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                         stonecutter(output, i, LibItems.BLANK_MOLD.get());
                                         stonecutter(output, i, LibTags.Items.MOLDS);
                                 });
-
-                JeiModiferRecipeBuilder.of(registries)
-                                .oxidation(OxidationStatus.SCRAPPING)
-                                .output(LibItems.PATINA.get())
-                                .tooltip(MODULE_ID + ".jei.patina_drop")
-                                .unlockedBy()
-                                .save(output);
 
                 ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, LibItems.DYNAMITE.get(), 2)
                                 .pattern("S")
