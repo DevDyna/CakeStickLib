@@ -30,7 +30,7 @@ public interface LootModifierGenerator {
             if (builder == null)
                 builder = LootTableIdCondition.builder(identifier);
             else
-                builder = LootTableIdCondition.builder(identifier).or(builder);
+                builder = builder.or(LootTableIdCondition.builder(identifier));
 
         add(id, new AddTableLootModifier(new LootItemCondition[] { builder.build() },
                 IGlobalLootModifier.DEFAULT_PRIORITY, loot), List.of());
