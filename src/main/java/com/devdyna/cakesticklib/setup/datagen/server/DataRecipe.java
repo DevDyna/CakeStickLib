@@ -735,7 +735,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                 shapeless(RecipeCategory.MISC, Items.CLAY_BALL, 4)
                                 .requires(Items.CLAY)
                                 .unlockedBy(getHasName(Items.CLAY), has(Items.CLAY))
-                                .save(output);
+                                .save(output, asRecipeID(Items.CLAY_BALL, ""));
 
                 plate(output, LibTags.Items.STEEL_INGOT, LibItems.STEEL_PLATE.get());
                 plate(output, LibTags.Items.WROUGHT_IRON_INGOT, LibItems.WROUGHT_IRON_PLATE.get());
