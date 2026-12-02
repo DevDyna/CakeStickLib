@@ -253,7 +253,7 @@ public class LibTags {
 
                 public static final TagKey<Item> REQUIRE_SYNERGY_MACHINES = RegistryUtils.tagItem(MODULE_ID,
                                 "require/synergy_machines");
-                //wait , is this a spoiler ?!
+                // wait , is this a spoiler ?!
                 public static final TagKey<Item> REQUIRE_ALCHEMIA = RegistryUtils.tagItem(MODULE_ID,
                                 "require/alchemia");
 
