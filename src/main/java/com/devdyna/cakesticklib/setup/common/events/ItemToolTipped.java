@@ -160,5 +160,12 @@ public class ItemToolTipped {
         if (item.is(LibTags.Items.TOOLS_MINING_CRAFTING))
             tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".tool_mining.tip"));
 
+        if (item.is(LibItems.SULFUR_DUST))
+            tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".sulfur.tip"));
+
+        if (item.is(LibItems.SILICON_SHARD))
+            tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".silicon.tip"));
+
     }
+
 }

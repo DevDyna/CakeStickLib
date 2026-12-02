@@ -215,6 +215,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.recipe.durability_consume", "Consume %s durability");
 
                 add(MODULE_ID + ".tool_mining.tip", TipColors.ITEM_TOOLTIP + "Breaking blocks will return crafted results");
+                add(MODULE_ID + ".sulfur.tip", TipColors.ITEM_TOOLTIP + "Obtained from killing Creepers or Infernal mobs");
+                add(MODULE_ID + ".silicon.tip", TipColors.ITEM_TOOLTIP + "Obtained from killing Silverfishes");
 
                 add(MODULE_ID + ".require_mods.tip", TipColors.RED+"Require another mod to be used at full potential");
                 add(MODULE_ID + ".require_mods.machines", TipColors.RED+"- Synergy Machines");
