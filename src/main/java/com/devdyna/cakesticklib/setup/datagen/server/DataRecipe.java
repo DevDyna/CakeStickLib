@@ -737,6 +737,12 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(getHasName(Items.CLAY), has(Items.CLAY))
                                 .save(output, asRecipeID(Items.CLAY_BALL, ""));
 
+                shapeless(RecipeCategory.MISC, Items.GUNPOWDER, 8)
+                                .requires(LibTags.Items.COAL_DUST)
+                                .requires(LibTags.Items.SULFUR_DUST)
+                                .requires(LibTags.Items.SAWDUST)
+                                .unlockedBy(getHasName(LibTags.Items.SULFUR_DUST), has(LibTags.Items.SULFUR_DUST))
+                                .save(output, asRecipeID(Items.GUNPOWDER, ""));
 
                 shaped(RecipeCategory.MISC, Items.STICK, 16)
                                 .pattern("#")
