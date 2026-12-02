@@ -365,7 +365,7 @@ public class DataItemTag extends ItemTagsProvider {
                                                 Items.TUFF_WALL);
 
                 tag(LibTags.Items.TOOLS_MINING_CRAFTING)
-                                .add(LibItems.HAMMER.get(), LibItems.SAW.get(),LibItems.WOODEN_CROOK.get());
+                                .add(LibItems.HAMMER.get(), LibItems.SAW.get(), LibItems.WOODEN_CROOK.get());
 
                 tag(LibTags.Items.TOOLS_LEAVES_DROP_INCREASE)
                                 .add(LibItems.WOODEN_CROOK.get());
@@ -383,6 +383,19 @@ public class DataItemTag extends ItemTagsProvider {
                 tag(ItemTags.VANISHING_ENCHANTABLE)
                                 .add(LibItems.REDSTONE_ACID.get(), LibItems.HONEY_SOLUTION.get())
                                 .addTags(LibTags.Items.TOOLS_MINING_CRAFTING, LibTags.Items.TOOLS_LEAVES_DROP_INCREASE);
+
+                tag(LibTags.Items.REQUIRE_MODS)
+                                .addTags(LibTags.Items.REQUIRE_SYNERGY_MACHINES,
+                                                LibTags.Items.REQUIRE_VINTAGE_TECH);
+
+                tag(LibTags.Items.REQUIRE_SYNERGY_MACHINES)
+                                .addTag(LibTags.Items.UPGRADES)
+                                .addTag(LibTags.Items.MOLDS)
+                                .add(LibItems.PLASTIC.get());
+
+                tag(LibTags.Items.REQUIRE_VINTAGE_TECH).add();
+                
+                tag(LibTags.Items.REQUIRE_ALCHEMIA).add();
 
         }
 

@@ -10,6 +10,7 @@ import com.devdyna.cakesticklib.api.upgrades.modifiers.DirectionalModifier;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.ModifierUtils;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.NumericModifier;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier.UseType;
+import com.devdyna.cakesticklib.api.utils.ModAddonUtil;
 import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.registry.builders.CakeStick;
@@ -26,6 +27,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.SpectralArrowItem;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+
+import com.devdyna.cakesticklib.setup.Config;
 import com.devdyna.cakesticklib.setup.registry.LibComponents;
 import com.devdyna.cakesticklib.setup.registry.LibItems;
 import com.devdyna.cakesticklib.setup.registry.LibTags;
@@ -37,6 +40,26 @@ public class ItemToolTipped {
 
         var item = event.getItemStack();
         var tip = event.getToolTip();
+
+        if (!Config.DISABLE_RESOURCE_MOD_CHECK.get()) {
+
+            if (!ModAddonUtil.checkMod("machines"))
+                if (item.is(LibTags.Items.REQUIRE_SYNERGY_MACHINES))
+                    tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.machines"));
+
+            if (!ModAddonUtil.checkMod("vintage_tech"))
+                if (item.is(LibTags.Items.REQUIRE_VINTAGE_TECH))
+                    tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.vintage_tech"));
+
+            // if(!ModAddonUtil.checkMod("alchemia"))
+            // if (item.is(LibTags.Items.REQUIRE_ALCHEMIA))
+            // tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID +
+            // ".require_mods.alchemia"));
+
+            if (item.is(LibTags.Items.REQUIRE_MODS))
+                tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.tip"));
+
+        }
 
         if (item.getItem() instanceof CakeStick)
             tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".cakestick.tip"));
@@ -130,9 +153,8 @@ public class ItemToolTipped {
 
         if (item.is(LibItems.DYNAMITE))
             tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".dynamite.tip"));
-       
-       
-            if (item.is(LibItems.WOODEN_CROOK))
+
+        if (item.is(LibItems.WOODEN_CROOK))
             tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".wooden_crook.tip"));
 
     }

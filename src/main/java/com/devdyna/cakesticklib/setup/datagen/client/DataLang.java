@@ -195,6 +195,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 addConfigKey(Config.HONEY_SOLUTION_EVENT, "Honey Solution use");
                 addConfigKey(Config.CROOK_DROP_EVENT, "Crook Item Event");
                 addConfigKey(Config.MINED_RETURN_CRAFT_EVENT, "Tool In-World Crafting Event");
+                addConfigKey(Config.DISABLE_RESOURCE_MOD_CHECK, "Disable Unobtainable Tooltips");
 
                 addConfigKey(Config.MACHINE_MAX_SPEED_UPGRADES_TYPE, "Max Speed Modifiers");
                 addConfigKey(Config.MACHINE_MAX_ENERGY_UPGRADES_TYPE, "Max Energy Modifiers");
@@ -213,6 +214,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.recipe.item_replace.remainder", "Replaced with %s");
                 add(MODULE_ID + ".jei.recipe.durability_consume", "Consume %s durability");
 
+
+                add(MODULE_ID + ".require_mods.tip", TipColors.RED+"Require another mod to be used at full potential");
+                add(MODULE_ID + ".require_mods.machines", TipColors.RED+"- Synergy Machines");
+                add(MODULE_ID + ".require_mods.vintage_tech", TipColors.RED+"- Vintage Tech");
+                add(MODULE_ID + ".require_mods.alchemia", TipColors.RED+"- Alchemia");//TODO
+
+
                 // jade related
                 add(MODULE_ID + ".jade.textual_delay.time.left",
                                 TipColors.LIGHT_GRAY + "Crafting" + TipColors.LIGHT_GRAY + " : " + TipColors.WHITE
@@ -230,7 +238,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                 + TipColors.ITEM_TOOLTIP + "] to see more details");
 
                 add(MODULE_ID + ".screen.modifier.preview", "Preview Modifier:");
-                add(MODULE_ID + ".screen.modifier.preview.shadow", TipColors.GRAY + TipColors.ITALIC +"Limited to 4");
+                add(MODULE_ID + ".screen.modifier.preview.shadow", TipColors.GRAY + TipColors.ITALIC + "Limited to 4");
 
                 add(MODULE_ID + ".screen.modifier.overflow.energy",
                                 TipColors.RED + "Energy Modifier already maxed");

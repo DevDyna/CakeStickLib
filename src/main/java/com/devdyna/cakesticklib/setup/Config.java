@@ -19,6 +19,8 @@ public class Config {
         public static BooleanValue CROOK_DROP_EVENT;
         public static BooleanValue MINED_RETURN_CRAFT_EVENT;
 
+        public static BooleanValue DISABLE_RESOURCE_MOD_CHECK;
+
         public static IntValue MACHINE_MAX_SPEED_UPGRADES_TYPE;
         public static IntValue MACHINE_MAX_ENERGY_UPGRADES_TYPE;
         public static IntValue MACHINE_MAX_LUCK_UPGRADES_TYPE;
@@ -73,6 +75,10 @@ public class Config {
                                 "Mined blocks with specific tools will return the result",
                                 "mined_return_craft_event", true);
 
+                DISABLE_RESOURCE_MOD_CHECK = ConfigUtils.bool(BUILDER,
+                                "Disable the warning tooltip on specific unobtainable item ingredients",
+                                "disable_unobtainable_warning", false);
+
                 BUILDER.pop();
         }
 
@@ -112,5 +118,6 @@ public class Config {
 
                 BUILDER.pop();
         }
+
 
 }
