@@ -1,8 +1,10 @@
 {
   "type": "cakesticklib:jei_modifier",
   "output": {
-    "id": "cakesticklib:patina"
+    "chance": 0.75,
+    "item": {
+      "id": "cakesticklib:patina"
+    }
   },
-  "rich_tooltip_key": "cakesticklib.jei.patina_drop",
   "target": "neoforge:datamaps/scrapping"
 }
