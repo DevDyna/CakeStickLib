@@ -157,5 +157,8 @@ public class ItemToolTipped {
         if (item.is(LibItems.WOODEN_CROOK))
             tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".wooden_crook.tip"));
 
+        if (item.is(LibTags.Items.TOOLS_MINING_CRAFTING))
+            tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".tool_mining.tip"));
+
     }
 }

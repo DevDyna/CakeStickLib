@@ -214,6 +214,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.recipe.item_replace.remainder", "Replaced with %s");
                 add(MODULE_ID + ".jei.recipe.durability_consume", "Consume %s durability");
 
+                add(MODULE_ID + ".tool_mining.tip", TipColors.ITEM_TOOLTIP + "Breaking blocks will return crafted results");
 
                 add(MODULE_ID + ".require_mods.tip", TipColors.RED+"Require another mod to be used at full potential");
                 add(MODULE_ID + ".require_mods.machines", TipColors.RED+"- Synergy Machines");
