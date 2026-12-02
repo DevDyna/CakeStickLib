@@ -737,6 +737,37 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(getHasName(Items.CLAY), has(Items.CLAY))
                                 .save(output, asRecipeID(Items.CLAY_BALL, ""));
 
+
+                shaped(RecipeCategory.MISC, Items.STICK, 16)
+                                .pattern("#")
+                                .pattern("#")
+                                .define('#', ItemTags.LOGS)
+                                .unlockedBy(getHasName(ItemTags.LOGS), has(ItemTags.LOGS))
+                                .save(output, asRecipeID(Items.STICK, "_from_log"));
+
+                shaped(RecipeCategory.MISC, Items.STICK, 8)
+                                .pattern("#")
+                                .pattern("#")
+                                .define('#', ItemTags.BAMBOO_BLOCKS)
+                                .unlockedBy(getHasName(ItemTags.BAMBOO_BLOCKS), has(ItemTags.BAMBOO_BLOCKS))
+                                .save(output, asRecipeID(Items.STICK, "_from_bamboo"));
+
+                shaped(RecipeCategory.MISC, Items.CHEST, 4)
+                                .pattern("###")
+                                .pattern("# #")
+                                .pattern("###")
+                                .define('#', ItemTags.LOGS)
+                                .unlockedBy(getHasName(ItemTags.LOGS), has(ItemTags.LOGS))
+                                .save(output, asRecipeID(Items.CHEST, "_from_log"));
+
+                shaped(RecipeCategory.MISC, Items.CHEST, 2)
+                                .pattern("###")
+                                .pattern("# #")
+                                .pattern("###")
+                                .define('#', ItemTags.BAMBOO_BLOCKS)
+                                .unlockedBy(getHasName(ItemTags.BAMBOO_BLOCKS), has(ItemTags.BAMBOO_BLOCKS))
+                                .save(output, asRecipeID(Items.CHEST, "_from_bamboo"));
+
                 plate(output, LibTags.Items.STEEL_INGOT, LibItems.STEEL_PLATE.get());
                 plate(output, LibTags.Items.WROUGHT_IRON_INGOT, LibItems.WROUGHT_IRON_PLATE.get());
                 plate(output, LibTags.Items.ADVANCED_ALLOY_INGOT, LibItems.ADVANCED_ALLOY_PLATE.get());
