@@ -53,13 +53,12 @@ public class DataGlobalLootModifier extends GlobalLootModifierProvider implement
 
         @Override
         protected void start() {
-                addLootModifier("entities/creeper/sulfur_dust", SULFUR_DUST, CREEPER_DROP);
-                addLootModifier("entities/blaze/sulfur_dust", SULFUR_DUST, BLAZE_DROP);
-                addLootModifier("entities/ghast/sulfur_dust", SULFUR_DUST, GHAST_DROP);
-                addLootModifier("entities/magma_cube/sulfur_dust", SULFUR_DUST, MAGMACUBE_DROP);
 
-                addLootModifier("entities/silverfish/silicon_shard", SILICON_SHARD, SILVERFISH_DROP);
-                
+                addLootModifier("entities/drop/sulfur_dust", SULFUR_DUST,
+                                CREEPER_DROP, GHAST_DROP, MAGMACUBE_DROP, BLAZE_DROP);
+
+                addLootModifier("entities/drop/silicon_shard", SILICON_SHARD, SILVERFISH_DROP);
+
                 addLootModifier("chests/slime_and_patina", PATINA_AND_SLIME,
                                 BuiltInLootTables.ABANDONED_MINESHAFT,
                                 BuiltInLootTables.SPAWN_BONUS_CHEST,
