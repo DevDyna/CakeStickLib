@@ -32,7 +32,7 @@ public class LibRecipeTypes {
         public static final RecipeRegister<DurabilityConsumeRecipe> DURABILITY_USE = RecipeRegister.of(
                         "durability_use", () -> DurabilityConsumeRecipe.SERIALIZER);
 
-        public static final RecipeRegister<ReplaceItemRecipe> REPLACING = RecipeRegister.of(
+        public static final RecipeRegister<ReplaceItemRecipe> REPLACE_ITEM = RecipeRegister.of(
                         "replace_item", () -> ReplaceItemRecipe.SERIALIZER);
 
         public static final RecipeRegister<UpgradeApplicationRecipe> UPGRADE_APPLICATION = RecipeRegister.of(
