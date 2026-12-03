@@ -2,7 +2,7 @@ package com.devdyna.cakesticklib.api.templates;
 
 import java.util.Objects;
 
-import com.devdyna.cakesticklib.api.aspect.logic.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.SynchedClient;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

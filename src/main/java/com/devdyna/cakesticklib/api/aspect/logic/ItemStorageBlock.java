@@ -12,7 +12,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  * <br/>
  * <br/>
  * It doesn't restrict IO , for that you need to use {@link MachineItemStorage}
- */
+ */@Deprecated
 public interface ItemStorageBlock extends Clearable{
 
     ItemStacksResourceHandler getItemStorage();

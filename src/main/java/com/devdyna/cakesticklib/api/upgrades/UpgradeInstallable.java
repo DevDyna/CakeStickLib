@@ -153,7 +153,7 @@ public interface UpgradeInstallable {
 
                 var inserted = 0;
 
-                if (modifier.type().equals(UseType.ITEM)) {
+                if (modifier.type().equals(UseType.ITEM) && resource instanceof ItemResource) {
                     var output = getLevel().getCapability(
                             Capabilities.Item.BLOCK,
                             getBlockPos().relative(facing),
@@ -169,7 +169,7 @@ public interface UpgradeInstallable {
                             inserted = insert;
                         }
                 }
-                if (modifier.type().equals(UseType.FLUID)) {
+                if (modifier.type().equals(UseType.FLUID) && resource instanceof FluidResource) {
                     var output = getLevel().getCapability(
                             Capabilities.Fluid.BLOCK,
                             getBlockPos().relative(facing),

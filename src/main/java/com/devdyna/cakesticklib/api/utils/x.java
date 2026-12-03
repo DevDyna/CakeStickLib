@@ -6,6 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet.Named;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -16,10 +17,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
@@ -611,6 +614,101 @@ public class x {
 
     public static Item trasmute(Item b, Function<Identifier, Identifier> f) {
         return x.getItem(f.apply(x.rl(b)));
+    }
+
+    public static String display(String s) {
+        var sb = new StringBuilder();
+
+        for (var word : s.split("_")) {
+            if (word.isEmpty())
+                continue;
+
+            if (!sb.isEmpty())
+                sb.append(' ');
+
+            sb.append(Character.toUpperCase(word.charAt(0)))
+                    .append(word.substring(1));
+        }
+
+        return sb.toString();
+    }
+
+    public static String display(TagKey<?> i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(DeferredHolder<?, ?> i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Item i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Fluid i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(ItemStack i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Block i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(BlockState i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(ItemStackTemplate i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(FluidStackTemplate i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(ItemLike i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(Ingredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(SizedIngredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(FluidIngredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static String display(SizedFluidIngredient i) {
+        return x.display(x.name(i));
+    }
+
+    public static <T> ResourceKey<T> key(ResourceKey<Registry<T>> lootTable, Identifier rl) {
+        return ResourceKey.create(lootTable, rl);
+    }
+
+    public static class key {
+        public static ResourceKey<LootTable> loot(String mod, String path) {
+            return loot(x.rl(mod, path));
+        }
+
+        public static ResourceKey<LootTable> loot(Identifier rl) {
+            return key(Registries.LOOT_TABLE, rl);
+        }
+
+        public static ResourceKey<Recipe<?>> recipe(String mod, String path) {
+            return recipe(x.rl(mod, path));
+        }
+
+        public static ResourceKey<Recipe<?>> recipe(Identifier rl) {
+            return key(Registries.RECIPE, rl);
+        }
     }
 
 }

@@ -19,7 +19,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
  * <br/>
  * <br/>
  * This only support atm SINGLE FLUID TANKS!
- */
+ */@Deprecated
 public interface FluidTooltipWhenEmpty {
 
     abstract FluidStacksResourceHandler getFluidTank(BlockEntity be, BlockState state, Level level, BlockPos pos,

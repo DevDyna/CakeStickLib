@@ -4,7 +4,7 @@ import java.util.function.Supplier;
 
 import com.devdyna.cakesticklib.CakeStickLib;
 import com.devdyna.cakesticklib.api.FluidStorageTank;
-import com.devdyna.cakesticklib.api.aspect.logic.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;

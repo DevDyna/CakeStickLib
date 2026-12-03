@@ -1,8 +1,8 @@
 package com.devdyna.cakesticklib.api.aspect.templates.storage.fluid;
 
 
-import com.devdyna.cakesticklib.api.aspect.logic.BucketInteraction;
-import com.devdyna.cakesticklib.api.aspect.logic.FluidTooltipWhenEmpty;
+import com.devdyna.cakesticklib.api.attachments.block.BucketInteraction;
+import com.devdyna.cakesticklib.api.attachments.block.FluidTooltipWhenEmpty;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;

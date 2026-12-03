@@ -4,12 +4,12 @@ import static com.devdyna.cakesticklib.CakeStickLib.MODULE_ID;
 
 import java.util.*;
 
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeComponents.UpgradeType;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.DirectionalModifier;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.ModifierUtils;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.NumericModifier;
 import com.devdyna.cakesticklib.api.utils.LogicOperator;
+import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.UpgradeSlotBuilder;
 import com.devdyna.cakesticklib.setup.Config;
 
@@ -26,26 +26,22 @@ public interface ScreenUpgradable {
 
     abstract UpgradeSlotBuilder getSlotBuilder();
 
-    default boolean hideStatsWhenHoldUpgrade() {
-        return false;
+    default boolean showStatsWhenHoldUpgrade() {
+        return true;
     }
 
     abstract <T extends AbstractContainerMenu> T getMenu();
 
-    @Deprecated
+    
     default void renderToolTips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        renderToolTips(graphics, mouseX, mouseY, true);
-    }
-
-    default void renderToolTips(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean enableWhen) {
-
         getSlotBuilder().getAll().forEach((k, v) -> {
-            if (enableWhen)
                 if (v.getPos().test(mouseX, mouseY))
-                    if (v.getItem().isEmpty())
-                        graphics.setComponentTooltipForNextFrame(getFont(), (((hideStatsWhenHoldUpgrade()
-                                ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
-                                : true)) ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
+                    // if (v.getItem().isEmpty())
+                    graphics.setComponentTooltipForNextFrame(getFont(), (
+                        (showStatsWhenHoldUpgrade()
+                            ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
+                            : true)
+                             ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
 
         });
     }
@@ -78,6 +74,9 @@ public interface ScreenUpgradable {
     default List<Component> calculateTooltipStatsHolder() {
         var item = getItem().get();
         List<Component> result = new ArrayList<>();
+
+        result.add(Component.translatable(MODULE_ID + ".screen.modifier.preview"));
+        result.add(Component.translatable(MODULE_ID + ".screen.modifier.preview.shadow"));
 
         for (var upgrade : validUpgrades())
             if (ModifierUtils.has(item, upgrade))

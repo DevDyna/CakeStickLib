@@ -1,7 +1,7 @@
 package com.devdyna.cakesticklib.setup.common.events;
 
-import com.devdyna.cakesticklib.api.aspect.logic.InstamineHandler;
-import com.devdyna.cakesticklib.api.utils.LootTableHelper;
+import com.devdyna.cakesticklib.api.attachments.item.InstamineHandler;
+import com.devdyna.cakesticklib.api.utils.LootTableExtractor;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -31,7 +31,7 @@ public class InstamineDropEvent {
         event.setCanceled(true);
 
         if (!player.isCreative() && !player.isSpectator())
-            LootTableHelper.getAsSilkTouch(state,
+            LootTableExtractor.getAsSilkTouch(state,
                     (ServerLevel) level, pos,
                     item, player,
                     null).forEach(i -> Block.popResource((Level) level, pos, i));

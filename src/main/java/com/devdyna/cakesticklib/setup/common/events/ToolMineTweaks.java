@@ -7,6 +7,7 @@ import com.devdyna.cakesticklib.api.utils.RecipeUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Config;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeRecipe;
+import com.devdyna.cakesticklib.setup.registry.LibRecipeTypes;
 import com.devdyna.cakesticklib.setup.registry.LibTags;
 
 import net.minecraft.world.InteractionHand;
@@ -43,11 +44,14 @@ public class ToolMineTweaks {
 
                 var input = CraftingInput.of(2, 1, List.of(item, x.item(block)));
 
+                // TODO DURABILITY BUG
+                // also see below
+
                 DurabilityConsumeRecipe saved = null;
 
-                // TODO investigate why it doesn't work correctly
-                for (var holder : RecipeUtils.getRecipesByType(level, h -> h instanceof DurabilityConsumeRecipe)) {
-                    var recipe = (DurabilityConsumeRecipe) holder.value();
+                // investigate why it doesn't work correctly
+                for (var holder : RecipeUtils.getRecipesByType(level, LibRecipeTypes.DURABILITY_USE.getType())) {
+                    var recipe = holder.value();
 
                     if (recipe.getInput().test(input, level) && recipe.getInput().isTool(item)
                             && recipe.matches(input, level)) {
@@ -62,7 +66,7 @@ public class ToolMineTweaks {
 
                 var result = saved.getResult();
 
-                //TODO doesn't work correctly (maybe it is ignored?)
+                // doesn't work correctly (maybe it is ignored?)
                 item.hurtAndBreak(saved.getInput().getDurability(), (LivingEntity) entity, InteractionHand.MAIN_HAND);
 
                 drops = drops.stream().map(e -> {

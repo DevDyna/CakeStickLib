@@ -2,7 +2,7 @@ package com.devdyna.cakesticklib.api.aspect.templates.menu;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.MenuProvider;
+import com.devdyna.cakesticklib.api.attachments.blockentity.MenuProvider;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

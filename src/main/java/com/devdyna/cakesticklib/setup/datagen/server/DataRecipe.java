@@ -9,11 +9,10 @@ import java.util.concurrent.CompletableFuture;
 import com.devdyna.cakesticklib.api.datagen.RecipeGenerators;
 import com.devdyna.cakesticklib.api.primitive.BigMap;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier.UseType;
+import com.devdyna.cakesticklib.api.utils.OxidationStatus;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.common.recipes.item_replace.ReplaceItemBuilder;
 import com.devdyna.cakesticklib.setup.common.recipes.jei_modifier.JeiModiferRecipeBuilder;
-import com.devdyna.cakesticklib.setup.common.recipes.oxidation.CopperOxidationBuilder;
-import com.devdyna.cakesticklib.setup.common.recipes.oxidation.OxidationStatus;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeBuilder;
 import com.devdyna.cakesticklib.setup.common.recipes.upgrade_application.UpgradeApplicationBuilder;
 import com.devdyna.cakesticklib.setup.registry.*;
@@ -38,6 +37,12 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
         @Override
         protected void buildRecipes() {
 
+                JeiModiferRecipeBuilder.of(registries)
+                                .scrapping(OxidationStatus.SCRAPPING)
+                                .outputChance(LibItems.PATINA.get(), 0.75f)
+                                .unlockedBy()
+                                .save(output);
+
                 ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD, LibItems.CAKE_STICK.get())
                                 .pattern(" C")
                                 .pattern("S ")
@@ -59,30 +64,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .requires(Items.HONEYCOMB)
                                 .requires(Items.DANDELION)
                                 .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.OXIDIZING)
-                                .catalyst(LibTags.Items.OXIDIZER)
-                                .unlockedBy()
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.WAXING)
-                                .catalyst(LibTags.Items.WAXING)
-                                .unlockedBy()
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.SCRAPPING)
-                                .catalyst(ItemTags.AXES)
-                                .unlockedBy()
-                                .save(output);
-
-                CopperOxidationBuilder.of(registries)
-                                .type(OxidationStatus.UNWAXING)
-                                .catalyst(ItemTags.AXES)
-                                .unlockedBy()
                                 .save(output);
 
                 ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, LibItems.CHISEL.get())
@@ -735,7 +716,44 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                 shapeless(RecipeCategory.MISC, Items.CLAY_BALL, 4)
                                 .requires(Items.CLAY)
                                 .unlockedBy(getHasName(Items.CLAY), has(Items.CLAY))
-                                .save(output);
+                                .save(output, asRecipeID(Items.CLAY_BALL, ""));
+
+                shapeless(RecipeCategory.MISC, Items.GUNPOWDER, 8)
+                                .requires(LibTags.Items.COAL_DUST)
+                                .requires(LibTags.Items.SULFUR_DUST)
+                                .requires(LibTags.Items.SAWDUST)
+                                .unlockedBy(getHasName(LibTags.Items.SULFUR_DUST), has(LibTags.Items.SULFUR_DUST))
+                                .save(output, asRecipeID(Items.GUNPOWDER, ""));
+
+                shaped(RecipeCategory.MISC, Items.STICK, 16)
+                                .pattern("#")
+                                .pattern("#")
+                                .define('#', ItemTags.LOGS)
+                                .unlockedBy(getHasName(ItemTags.LOGS), has(ItemTags.LOGS))
+                                .save(output, asRecipeID(Items.STICK, "_from_log"));
+
+                shaped(RecipeCategory.MISC, Items.STICK, 8)
+                                .pattern("#")
+                                .pattern("#")
+                                .define('#', ItemTags.BAMBOO_BLOCKS)
+                                .unlockedBy(getHasName(ItemTags.BAMBOO_BLOCKS), has(ItemTags.BAMBOO_BLOCKS))
+                                .save(output, asRecipeID(Items.STICK, "_from_bamboo"));
+
+                shaped(RecipeCategory.MISC, Items.CHEST, 4)
+                                .pattern("###")
+                                .pattern("# #")
+                                .pattern("###")
+                                .define('#', ItemTags.LOGS)
+                                .unlockedBy(getHasName(ItemTags.LOGS), has(ItemTags.LOGS))
+                                .save(output, asRecipeID(Items.CHEST, "_from_log"));
+
+                shaped(RecipeCategory.MISC, Items.CHEST, 2)
+                                .pattern("###")
+                                .pattern("# #")
+                                .pattern("###")
+                                .define('#', ItemTags.BAMBOO_BLOCKS)
+                                .unlockedBy(getHasName(ItemTags.BAMBOO_BLOCKS), has(ItemTags.BAMBOO_BLOCKS))
+                                .save(output, asRecipeID(Items.CHEST, "_from_bamboo"));
 
                 plate(output, LibTags.Items.STEEL_INGOT, LibItems.STEEL_PLATE.get());
                 plate(output, LibTags.Items.WROUGHT_IRON_INGOT, LibItems.WROUGHT_IRON_PLATE.get());
@@ -760,13 +778,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                         stonecutter(output, i, LibItems.BLANK_MOLD.get());
                                         stonecutter(output, i, LibTags.Items.MOLDS);
                                 });
-
-                JeiModiferRecipeBuilder.of(registries)
-                                .oxidation(OxidationStatus.SCRAPPING)
-                                .output(LibItems.PATINA.get())
-                                .tooltip(MODULE_ID + ".jei.patina_drop")
-                                .unlockedBy()
-                                .save(output);
 
                 ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, LibItems.DYNAMITE.get(), 2)
                                 .pattern("S")

@@ -13,11 +13,14 @@ public class Config {
         public static BooleanValue HARVESTABLE_ACTION;
         public static IntValue TREE_CUTTING_LIMIT;
         public static BooleanValue ENDER_EYE_RETURN_EVENT;
-        public static BooleanValue PATINA_DROP_EVENT;
+        public static BooleanValue COPPER_SCRAPPING_EVENT;
+        public static BooleanValue WOOD_STRIPPABLE_EVENT;
         public static BooleanValue REDSTONE_ACID_EVENT;
         public static BooleanValue HONEY_SOLUTION_EVENT;
         public static BooleanValue CROOK_DROP_EVENT;
         public static BooleanValue MINED_RETURN_CRAFT_EVENT;
+
+        public static BooleanValue DISABLE_RESOURCE_MOD_CHECK;
 
         public static IntValue MACHINE_MAX_SPEED_UPGRADES_TYPE;
         public static IntValue MACHINE_MAX_ENERGY_UPGRADES_TYPE;
@@ -54,9 +57,13 @@ public class Config {
                                 "End Portal Frame can be interacted to remove Eye of Ender",
                                 "ender_eye_return", true);
 
-                PATINA_DROP_EVENT = ConfigUtils.bool(BUILDER,
-                                "Patina will drop when scrapped any oxidized copper block",
+                COPPER_SCRAPPING_EVENT = ConfigUtils.bool(BUILDER,
+                                "Patina and other items will drop when scrapped specific oxidized copper block",
                                 "patina_drop", true);
+
+                WOOD_STRIPPABLE_EVENT = ConfigUtils.bool(BUILDER,
+                                "Items will drop when stripped a specific blocks",
+                                "strip_blocks", true);
 
                 REDSTONE_ACID_EVENT = ConfigUtils.bool(BUILDER,
                                 "Redstone Acid can be used to increase a stage of oxidation at the copper block clicked",
@@ -72,6 +79,10 @@ public class Config {
                 MINED_RETURN_CRAFT_EVENT = ConfigUtils.bool(BUILDER,
                                 "Mined blocks with specific tools will return the result",
                                 "mined_return_craft_event", true);
+
+                DISABLE_RESOURCE_MOD_CHECK = ConfigUtils.bool(BUILDER,
+                                "Disable the warning tooltip on specific unobtainable item ingredients",
+                                "disable_unobtainable_warning", false);
 
                 BUILDER.pop();
         }
@@ -112,5 +123,6 @@ public class Config {
 
                 BUILDER.pop();
         }
+
 
 }

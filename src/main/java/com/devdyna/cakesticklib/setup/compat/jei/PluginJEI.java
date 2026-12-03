@@ -62,10 +62,9 @@ public class PluginJEI implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration r) {
 
-        r.addRecipes(CopperOxidationCategory.TYPE,
-                getRecipes(LibRecipeTypes.COPPER_OXIDATION.getType()));
+        r.addRecipes(CopperOxidationCategory.TYPE, JeiRecipes.CopperOxidation.all());
 
-        r.addRecipes(StrippableCategory.TYPE, StrippableCategory.getRecipes());
+        r.addRecipes(StrippableCategory.TYPE, JeiRecipes.Strippable.all());
 
     }
 
@@ -99,6 +98,7 @@ public class PluginJEI implements IModPlugin {
                 Alias.TNT_LIKE, Alias.MINING_TOOL);
     }
 
+    @SuppressWarnings("unused")
     private <C extends RecipeInput, T extends Recipe<C>> List<RecipeHolder<T>> getRecipes(RecipeType<T> type) {
         return List.copyOf(Client.getRecipeCollector().byType(type));
     }

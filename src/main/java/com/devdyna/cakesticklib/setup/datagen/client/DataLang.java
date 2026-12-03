@@ -5,8 +5,9 @@ import java.util.List;
 
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
 import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier.UseType;
+import com.devdyna.cakesticklib.api.utils.TipColors;
+import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Config;
 import com.devdyna.cakesticklib.setup.registry.*;
 
@@ -24,13 +25,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         @Override
         protected void addTranslations() {
 
-                //core
+                // core
                 LibFluids.zFluidTypes.getEntries()
-                                .forEach(f -> addFluid(f.get(), named(f).replace(" Type", "")));
-                LibItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
-                LibBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, named(b)));
+                                .forEach(f -> addFluid(f.get(), x.display(f).replace(" Type", "")));
+                LibItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.display(i)));
+                LibBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, x.display(b)));
 
-                LibEntities.zEntities.getEntries().forEach(e -> addEntityType(e, named(e)));
+                LibEntities.zEntities.getEntries().forEach(e -> addEntityType(e, x.display(e)));
 
                 // jei aliases
                 add(JEIAliasesHelper.Alias.HOPPER, "Hopper");
@@ -124,7 +125,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                 LibItems.zBlockItem)
                                 .stream()
                                 .map(DeferredRegister.Items::getEntries)
-                                .forEach(c -> c.forEach(i -> addItem(i, named(i))));
+                                .forEach(c -> c.forEach(i -> addItem(i, x.display(i))));
 
                 add(MODULE_ID + ".wooden_crook.tip", TipColors.ITEM_TOOLTIP + "Increase the chance to obtain saplings");
                 add(MODULE_ID + ".dynamite.tip", TipColors.ITEM_TOOLTIP + "Mining friendly explosive");
@@ -139,9 +140,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.copper_oxidation", "Copper Oxidation Info");
                 add(MODULE_ID + ".jei.strippable", "Block Strippable Info");
 
-                add(MODULE_ID + ".jei.patina_drop",
-                                TipColors.ITEM_TOOLTIP + "Drop " + TipColors.WHITE + "0-2" + TipColors.ITEM_TOOLTIP
-                                                + " items every scrape");
+                // add(MODULE_ID + ".jei.patina_drop",
+                //                 TipColors.ITEM_TOOLTIP + "Drop " + TipColors.WHITE + "0-2" + TipColors.ITEM_TOOLTIP
+                //                                 + " items every scrape");
 
                 // upgrades
 
@@ -189,11 +190,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 addConfigKey(Config.HARVESTABLE_ACTION, "Harvestable Action");
                 addConfigKey(Config.TREE_CUTTING_LIMIT, "Tree Cutting Limit");
                 addConfigKey(Config.ENDER_EYE_RETURN_EVENT, "Eye of Ender Event");
-                addConfigKey(Config.PATINA_DROP_EVENT, "Patina drop");
+                addConfigKey(Config.COPPER_SCRAPPING_EVENT, "Copper Scrapping drop");
+                addConfigKey(Config.WOOD_STRIPPABLE_EVENT, "Wood Stripping drop");
                 addConfigKey(Config.REDSTONE_ACID_EVENT, "Redstone Acid use");
                 addConfigKey(Config.HONEY_SOLUTION_EVENT, "Honey Solution use");
                 addConfigKey(Config.CROOK_DROP_EVENT, "Crook Item Event");
                 addConfigKey(Config.MINED_RETURN_CRAFT_EVENT, "Tool In-World Crafting Event");
+                addConfigKey(Config.DISABLE_RESOURCE_MOD_CHECK, "Disable Unobtainable Tooltips");
 
                 addConfigKey(Config.MACHINE_MAX_SPEED_UPGRADES_TYPE, "Max Speed Modifiers");
                 addConfigKey(Config.MACHINE_MAX_ENERGY_UPGRADES_TYPE, "Max Energy Modifiers");
@@ -212,7 +215,16 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.recipe.item_replace.remainder", "Replaced with %s");
                 add(MODULE_ID + ".jei.recipe.durability_consume", "Consume %s durability");
 
-               
+                add(MODULE_ID + ".tool_mining.tip", TipColors.ITEM_TOOLTIP + "Breaking blocks will return crafted results");
+                add(MODULE_ID + ".sulfur.tip", TipColors.ITEM_TOOLTIP + "Obtained from killing Creepers or Infernal mobs");
+                add(MODULE_ID + ".silicon.tip", TipColors.ITEM_TOOLTIP + "Obtained from killing Silverfishes");
+
+                add(MODULE_ID + ".require_mods.tip", TipColors.RED+"Require another mod to be used at full potential");
+                add(MODULE_ID + ".require_mods.machines", TipColors.RED+"- Synergy Machines");
+                add(MODULE_ID + ".require_mods.vintage_tech", TipColors.RED+"- Vintage Tech");
+                add(MODULE_ID + ".require_mods.alchemia", TipColors.RED+"- Alchemia");//TODO
+
+
                 // jade related
                 add(MODULE_ID + ".jade.textual_delay.time.left",
                                 TipColors.LIGHT_GRAY + "Crafting" + TipColors.LIGHT_GRAY + " : " + TipColors.WHITE
@@ -229,6 +241,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jade.hold.shift", TipColors.ITEM_TOOLTIP + "Hold [" + TipColors.YELLOW + "Shift"
                                 + TipColors.ITEM_TOOLTIP + "] to see more details");
 
+                add(MODULE_ID + ".screen.modifier.preview", "Preview Modifier:");
+                add(MODULE_ID + ".screen.modifier.preview.shadow", TipColors.GRAY + TipColors.ITALIC + "Limited to 4");
+
                 add(MODULE_ID + ".screen.modifier.overflow.energy",
                                 TipColors.RED + "Energy Modifier already maxed");
                 add(MODULE_ID + ".screen.modifier.overflow.speed",
@@ -243,12 +258,10 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".gui.tip.scroll.up", TipColors.GRAY + TipColors.ITALIC + "<Scroll up>");
                 add(MODULE_ID + ".gui.tip.scroll.down", TipColors.GRAY + TipColors.ITALIC + "<Scroll down>");
 
+                // advancements
 
-                //advancements
-
-                //TODO IMP : same as config?
                 advKey("cake_stick", "The cake is(n't) a lie!", "The Cake stick is right!");
-                 advKey("wrought_iron_ingot", "One shade of gray", "Combine some carbon dust with an iron ingot");
+                advKey("wrought_iron_ingot", "One shade of gray", "Combine some carbon dust with an iron ingot");
                 advKey("steel_ingot", "Steel!", "Smelt on a blast furnace a wrought iron ingot");
                 advKey("chisel", "StoneCutter on a Stick", "Craft a chisel to craft in-world stonecutting recipes");
                 advKey("glass_cutter", "Cut off from the origin", "Craft a glass cutter to insta-mine glass blocks");
@@ -261,14 +274,12 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 advKey("wrench", "You spin me round", "Craft a wrench to cycle blockstates of clicked blocks");
                 advKey("upgrades", "Let's mod it!", "Obtain some upgrades");
                 advKey("_oil", "Oil Oil Ear?!", "Craft a coil , a foil and a gear...");
-               
+
                 advKey("saw", "Cut in half", "Craft a saw");
                 advKey("dynamite", "Kaboom?", "Craft some dynamites");
-               
-                advKey("wooden_crook", "Ex Nihilo mentioned!", "Craft a wooden crook to increase your sapling drop rate");
 
-
-
+                advKey("wooden_crook", "Ex Nihilo mentioned!",
+                                "Craft a wooden crook to increase your sapling drop rate");
 
         }
 

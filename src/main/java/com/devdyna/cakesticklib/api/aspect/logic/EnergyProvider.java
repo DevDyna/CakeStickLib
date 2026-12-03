@@ -10,7 +10,7 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-
+@Deprecated
 public interface EnergyProvider extends EnergyBlock {
 
     default void providePowerAdjacent(Level level, BlockPos pos,

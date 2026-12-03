@@ -4,7 +4,6 @@ import com.devdyna.cakesticklib.CakeStickLib;
 import com.devdyna.cakesticklib.setup.RecipeRegister;
 import com.devdyna.cakesticklib.setup.common.recipes.item_replace.ReplaceItemRecipe;
 import com.devdyna.cakesticklib.setup.common.recipes.jei_modifier.JeiModiferRecipe;
-import com.devdyna.cakesticklib.setup.common.recipes.oxidation.CopperOxidationRecipe;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeRecipe;
 import com.devdyna.cakesticklib.setup.common.recipes.upgrade_application.UpgradeApplicationRecipe;
 
@@ -26,13 +25,10 @@ public class LibRecipeTypes {
         public static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE,
                         CakeStickLib.MODULE_ID);
 
-        public static final RecipeRegister<CopperOxidationRecipe> COPPER_OXIDATION = RecipeRegister.of(
-                        "copper_oxidation", () -> CopperOxidationRecipe.serializer());
-
         public static final RecipeRegister<DurabilityConsumeRecipe> DURABILITY_USE = RecipeRegister.of(
                         "durability_use", () -> DurabilityConsumeRecipe.SERIALIZER);
 
-        public static final RecipeRegister<ReplaceItemRecipe> REPLACING = RecipeRegister.of(
+        public static final RecipeRegister<ReplaceItemRecipe> REPLACE_ITEM = RecipeRegister.of(
                         "replace_item", () -> ReplaceItemRecipe.SERIALIZER);
 
         public static final RecipeRegister<UpgradeApplicationRecipe> UPGRADE_APPLICATION = RecipeRegister.of(

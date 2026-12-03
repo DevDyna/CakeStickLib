@@ -2,9 +2,11 @@ package com.devdyna.cakesticklib.setup.common.events;
 
 import java.util.Arrays;
 
+import com.devdyna.cakesticklib.api.RandomUtil;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Config;
 import com.devdyna.cakesticklib.setup.registry.*;
+
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper;
@@ -18,30 +20,24 @@ public class PatinaDropEvent {
     @SubscribeEvent
     public static void patinaDropEvent(BlockEvent.BlockToolModificationEvent event) {
 
-        if (event.getItemAbility() != ItemAbilities.AXE_SCRAPE)
-            return;
-
         if (!(event.getLevel() instanceof Level level))
             return;
 
-        if (level.isClientSide())
-            return;
+        if (event.getItemAbility() == ItemAbilities.AXE_SCRAPE) {
 
-        if (!(event.getState().getBlock() instanceof WeatheringCopper oxidize))
-            return;
+            if (level.isClientSide())
+                return;
 
-        var age = Arrays.asList(WeatherState.values()).indexOf(oxidize.getAge());
+            if (!Config.COPPER_SCRAPPING_EVENT.get())
+                return;
 
-        if (age <= 0)
-            return;
+            if (event.getState().getBlock() instanceof WeatheringCopper oxidize)
+                if (Arrays.asList(WeatherState.values()).indexOf(oxidize.getAge()) > 0)
+                    if (RandomUtil.rnd50(level))
+                        Block.popResource(level, event.getPos().relative(event.getContext().getClickedFace()),
+                                x.item(LibItems.PATINA.get(), 1 + (RandomUtil.rnd50(level) ? 1 : 0)));
 
-        if (!Config.PATINA_DROP_EVENT.get())
-            return;
-
-        if (level.getRandom().nextBoolean())
-            Block.popResource(level, event.getPos().relative(event.getContext().getClickedFace()),
-                    x.item(LibItems.PATINA.get(),
-                            level.getRandom().nextInt(1) + 1 + (age > 1 ? level.getRandom().nextInt(1) : 0)));
+        }
 
     }
 }

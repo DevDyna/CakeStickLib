@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
+import com.devdyna.cakesticklib.api.utils.ArrayUtils;
 import com.devdyna.cakesticklib.setup.datagen.client.*;
 import com.devdyna.cakesticklib.setup.datagen.server.*;
 import com.devdyna.cakesticklib.setup.datagen.server.DataAdvancement.DataAdvancementGenerator;
@@ -34,16 +35,23 @@ public class Controller {
 
         // server
 
+        
+
         e.createBlockAndItemTags(DataBlockTag::new, DataItemTag::new);
 
         v.addProvider(o -> new DataAdvancement(o, pr, List.of(new DataAdvancementGenerator())));
 
-        v.addProvider(o -> new LootTableProvider(o, Set.of(),
-                List.of(
-                        new LootTableProvider.SubProviderEntry(DataLootBlock::new, LootContextParamSets.BLOCK)),
+        v.addProvider(o -> new LootTableProvider(o, Set.of(), // maybe i will see me here on future , ANYWAY not today!
+                ArrayUtils.concat(List.of(
+                        new LootTableProvider.SubProviderEntry(DataLootBlock::new, LootContextParamSets.BLOCK),
+                        new LootTableProvider.SubProviderEntry(DataLootEntity::new, LootContextParamSets.ENTITY),
+                        new LootTableProvider.SubProviderEntry(DataLootChest::new, LootContextParamSets.CHEST)),
+                        DataGlobalLootModifier.LootModifier.compute()),
                 pr));
 
         v.addProvider(o -> new DataRecipe.RecipeRunner(o, pr));
+
+        e.createProvider(DataGlobalLootModifier::new);
 
     }
 

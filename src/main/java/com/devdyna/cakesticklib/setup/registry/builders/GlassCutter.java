@@ -1,6 +1,6 @@
 package com.devdyna.cakesticklib.setup.registry.builders;
 
-import com.devdyna.cakesticklib.api.aspect.logic.InstamineHandler;
+import com.devdyna.cakesticklib.api.attachments.item.InstamineHandler;
 import com.devdyna.cakesticklib.setup.registry.LibTags;
 
 import net.minecraft.world.item.Item;

@@ -11,9 +11,8 @@ public class RecipeSender {
     public static void onDatapackSync(OnDatapackSyncEvent event) {
         if (ModAddonUtil.checkMod("jei"))
             event.sendRecipes(
-                    LibRecipeTypes.COPPER_OXIDATION.getType(),
                     LibRecipeTypes.DURABILITY_USE.getType(),
-                    LibRecipeTypes.REPLACING.getType(),
+                    LibRecipeTypes.REPLACE_ITEM.getType(),
                     LibRecipeTypes.UPGRADE_APPLICATION.getType(),
                     LibRecipeTypes.JEI_MODIFIER.getType(),
                     RecipeType.CRAFTING);

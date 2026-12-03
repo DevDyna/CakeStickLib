@@ -2,7 +2,7 @@ package com.devdyna.cakesticklib.api.templates;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
+import com.devdyna.cakesticklib.api.attachments.blockentity.Tickable;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;

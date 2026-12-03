@@ -1,5 +1,6 @@
 package com.devdyna.cakesticklib.api.upgrades;
 
+import java.util.Arrays;
 import java.util.Optional;
 
 import com.devdyna.cakesticklib.api.upgrades.modifiers.*;
@@ -63,25 +64,11 @@ public record UpgradeComponents(
         }
 
         public boolean is(LogicOperator p, UpgradeType... v) {
-
-            switch (p) {
-                case OR:
-                    for (var u : v)
-                        if (this.is(u))
-                            return true;
-
-                case AND: {
-                    for (var u : v)
-                        if (!this.is(u))
-                            break;
-                    return true;
-                }
-
-                default:
-                    break;
-            }
-            return false;
-
+            return switch (p) {
+                case OR -> Arrays.stream(v).anyMatch(this::is);
+                case AND -> Arrays.stream(v).allMatch(this::is);
+                default -> false;
+            };
         }
 
         public static final Codec<UpgradeType> CODEC = Codec.INT.xmap(

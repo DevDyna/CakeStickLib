@@ -6,7 +6,7 @@ import com.devdyna.cakesticklib.api.primitive.Size;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-
+@Deprecated
 public interface ItemResourceDecorated {
 
     /**

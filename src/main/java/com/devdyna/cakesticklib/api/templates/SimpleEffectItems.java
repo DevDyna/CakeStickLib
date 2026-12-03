@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
 
-import com.devdyna.cakesticklib.api.aspect.logic.EffectItem;
+import com.devdyna.cakesticklib.api.attachments.item.EffectItem;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;

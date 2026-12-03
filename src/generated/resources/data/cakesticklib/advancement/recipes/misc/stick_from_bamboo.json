@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bamboo_blocks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:bamboo_blocks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cakesticklib:stick_from_bamboo"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bamboo_blocks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cakesticklib:stick_from_bamboo"
+    ]
+  }
+}

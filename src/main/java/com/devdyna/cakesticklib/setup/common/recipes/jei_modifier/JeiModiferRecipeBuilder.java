@@ -6,22 +6,22 @@ import java.util.LinkedHashMap;
 
 import com.devdyna.cakesticklib.api.recipe.recipeBuilder.BaseRecipeBuilder;
 import com.devdyna.cakesticklib.api.recipe.recipeBuilder.ItemAttach;
+import com.devdyna.cakesticklib.api.recipe.recipeOutput.ChanceOutput;
+import com.devdyna.cakesticklib.api.recipe.recipeOutput.ChanceOutput.Item;
+import com.devdyna.cakesticklib.api.utils.OxidationStatus;
 import com.devdyna.cakesticklib.api.utils.x;
-import com.devdyna.cakesticklib.setup.common.recipes.oxidation.OxidationStatus;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 public class JeiModiferRecipeBuilder extends BaseRecipeBuilder
-        implements ItemAttach.Output.SimpleOutputItem<JeiModiferRecipeBuilder> {
+        implements ItemAttach.Output.ItemOutputChance<JeiModiferRecipeBuilder> {
 
     private Identifier target;
-    private ItemStackTemplate output;
-    private String tooltip = null;
+    private ChanceOutput.Item output;
 
     public JeiModiferRecipeBuilder(HolderLookup.Provider p) {
         super(p);
@@ -33,7 +33,7 @@ public class JeiModiferRecipeBuilder extends BaseRecipeBuilder
     }
 
     public JeiModiferRecipeBuilder unlockedBy() {
-        return unlockedBy(output.item().value());
+        return unlockedBy(output.item().item().value());
     }
 
     public JeiModiferRecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
@@ -50,42 +50,36 @@ public class JeiModiferRecipeBuilder extends BaseRecipeBuilder
         return target(x.rl(mod, path));
     }
 
-    public JeiModiferRecipeBuilder oxidation(OxidationStatus status) {
-        if (status.isCustom())
-            throw new NullPointerException("Use oxidation(ItemLike item) if you want use OxidstionStatus.CUSTOM!");
-        return target(status.getIdentifier());
+    public JeiModiferRecipeBuilder strippable(Block stripped) {
+        return target(x.rl(NeoForgeMod.MOD_ID, "strippable/" + x.name(stripped)));
     }
 
-    public JeiModiferRecipeBuilder strippable(ItemLike target) {
-        return target(NeoForgeDataMaps.STRIPPABLES.id().withSuffix("/" + x.name(target)));
+    public JeiModiferRecipeBuilder scrapping(Block scrapped) {
+        return target(OxidationStatus.SCRAPPING.getIdentifier().withSuffix("/" + x.name(scrapped)));
     }
 
-    public JeiModiferRecipeBuilder oxidation(ItemLike target) {
-        return target(OxidationStatus.CUSTOM.getIdentifier().withSuffix(x.name(target)));
-    }
-
-    public JeiModiferRecipeBuilder tooltip(String tooltip) {
-        this.tooltip = tooltip;
-        return this;
-    }
-
-    public JeiModiferRecipeBuilder output(ItemStackTemplate output) {
-        this.output = output;
-        return this;
+    public JeiModiferRecipeBuilder scrapping(OxidationStatus type) {
+        return target(type.getIdentifier());
     }
 
     @Override
     public Identifier getSuffix(String extra) {
-        return x.rl(MODULE_ID, "jei_modifier/" + x.name(output) + extra);
+        return x.rl(MODULE_ID, "jei_modifier/" + x.name(output.item()) + extra);
     }
 
     @Override
     public Recipe<?> createRecipe() {
-        return new JeiModiferRecipe(target, output, tooltip);
+        return new JeiModiferRecipe(target, output);
     }
 
     @Override
     public JeiModiferRecipeBuilder getBuilder() {
+        return this;
+    }
+
+    @Override
+    public JeiModiferRecipeBuilder outputChance(Item output) {
+        this.output = output;
         return this;
     }
 

@@ -14,7 +14,7 @@ public class ModAddonUtil {
     }
 
     /**
-     * useable on DATAGEN-RECIPES
+     * use {@link net.neoforged.neoforge.common.conditions.NeoForgeConditions}
      */
     @Deprecated
     public static ICondition hasMod(String s) {

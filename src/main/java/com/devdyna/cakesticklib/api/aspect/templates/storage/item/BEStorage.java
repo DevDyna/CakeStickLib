@@ -1,7 +1,7 @@
 package com.devdyna.cakesticklib.api.aspect.templates.storage.item;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ItemStorageBlock;
 import com.devdyna.cakesticklib.api.aspect.templates.menu.BEMenu;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ItemStorageBlock;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 
 import net.minecraft.core.BlockPos;
