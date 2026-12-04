@@ -56,8 +56,9 @@ public class ItemToolTipped {
             // tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID +
             // ".require_mods.alchemia"));
 
-            if (item.is(LibTags.Items.REQUIRE_MODS))
-                tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.tip"));
+            if (!ModAddonUtil.checkMod("vintagetech") || !ModAddonUtil.checkMod("machines"))
+                if (item.is(LibTags.Items.REQUIRE_MODS))
+                    tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.tip"));
 
         }
 
