@@ -242,7 +242,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                 + TipColors.ITEM_TOOLTIP + "] to see more details");
 
                 add(MODULE_ID + ".screen.modifier.preview", "Preview Modifier:");
-                add(MODULE_ID + ".screen.modifier.preview.shadow", TipColors.GRAY + TipColors.ITALIC + "Limited to 4");
+                add(MODULE_ID + ".screen.modifier.preview.shadow",
+                                TipColors.GRAY + TipColors.ITALIC + "Limited to upgrade slot size (4)");
 
                 add(MODULE_ID + ".screen.modifier.overflow.energy",
                                 TipColors.RED + "Energy Modifier already maxed");
