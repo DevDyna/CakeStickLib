@@ -47,7 +47,7 @@ public class ItemToolTipped {
                 if (item.is(LibTags.Items.REQUIRE_SYNERGY_MACHINES))
                     tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.machines"));
 
-            if (!ModAddonUtil.checkMod("vintage_tech"))
+            if (!ModAddonUtil.checkMod("vintagetech"))
                 if (item.is(LibTags.Items.REQUIRE_VINTAGE_TECH))
                     tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.vintage_tech"));
 
