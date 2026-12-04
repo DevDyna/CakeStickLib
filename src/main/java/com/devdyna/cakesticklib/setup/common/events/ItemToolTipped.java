@@ -41,25 +41,8 @@ public class ItemToolTipped {
         var item = event.getItemStack();
         var tip = event.getToolTip();
 
-        if (!Config.DISABLE_RESOURCE_MOD_CHECK.get()) {
-
-            if (!ModAddonUtil.checkMod("machines"))
-                if (item.is(LibTags.Items.REQUIRE_SYNERGY_MACHINES))
-                    tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.machines"));
-
-            if (!ModAddonUtil.checkMod("vintage_tech"))
-                if (item.is(LibTags.Items.REQUIRE_VINTAGE_TECH))
-                    tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.vintage_tech"));
-
-            // if(!ModAddonUtil.checkMod("alchemia"))
-            // if (item.is(LibTags.Items.REQUIRE_ALCHEMIA))
-            // tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID +
-            // ".require_mods.alchemia"));
-
-            if (item.is(LibTags.Items.REQUIRE_MODS))
-                tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".require_mods.tip"));
-
-        }
+        if (!Config.DISABLE_RESOURCE_MOD_CHECK.get())
+            ModAddonUtil.Requirements.append(item, tip);
 
         if (item.getItem() instanceof CakeStick)
             tip.add(ToolTipHelper.INDEX, Component.translatable(MODULE_ID + ".cakestick.tip"));

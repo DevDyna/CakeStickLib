@@ -1,11 +1,13 @@
 package com.devdyna.cakesticklib.api.primitive;
 
+import java.util.AbstractMap;
 import java.util.HashMap;
+import java.util.Set;
 import java.util.function.BiConsumer;
 
 import com.devdyna.cakesticklib.api.utils.ArrayUtils;
 
-public class BigMap<K, V> {
+public class BigMap<K, V> extends AbstractMap<K, V> {
 
     private HashMap<K, V> map = new HashMap<>();
 
@@ -25,5 +27,10 @@ public class BigMap<K, V> {
 
     public void forEach(BiConsumer<? super K, ? super V> action) {
         map.forEach(action);
+    }
+
+    @Override
+    public Set<Entry<K, V>> entrySet() {
+        return map.entrySet();
     }
 }
