@@ -20,4 +20,5 @@ public class ModAddonUtil {
     public static ICondition hasMod(String s) {
         return new ModLoadedCondition(s);
     }
+
 }
