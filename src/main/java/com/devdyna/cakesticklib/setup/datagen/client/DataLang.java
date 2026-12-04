@@ -6,6 +6,7 @@ import java.util.List;
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
 import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier.UseType;
+import com.devdyna.cakesticklib.api.utils.ModAddonUtil;
 import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Config;
@@ -141,8 +142,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.strippable", "Block Strippable Info");
 
                 // add(MODULE_ID + ".jei.patina_drop",
-                //                 TipColors.ITEM_TOOLTIP + "Drop " + TipColors.WHITE + "0-2" + TipColors.ITEM_TOOLTIP
-                //                                 + " items every scrape");
+                // TipColors.ITEM_TOOLTIP + "Drop " + TipColors.WHITE + "0-2" +
+                // TipColors.ITEM_TOOLTIP
+                // + " items every scrape");
 
                 // upgrades
 
@@ -215,15 +217,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.recipe.item_replace.remainder", "Replaced with %s");
                 add(MODULE_ID + ".jei.recipe.durability_consume", "Consume %s durability");
 
-                add(MODULE_ID + ".tool_mining.tip", TipColors.ITEM_TOOLTIP + "Breaking blocks will return crafted results");
-                add(MODULE_ID + ".sulfur.tip", TipColors.ITEM_TOOLTIP + "Obtained from killing Creepers or Infernal mobs");
+                add(MODULE_ID + ".tool_mining.tip",
+                                TipColors.ITEM_TOOLTIP + "Breaking blocks will return crafted results");
+                add(MODULE_ID + ".sulfur.tip",
+                                TipColors.ITEM_TOOLTIP + "Obtained from killing Creepers or Infernal mobs");
                 add(MODULE_ID + ".silicon.tip", TipColors.ITEM_TOOLTIP + "Obtained from killing Silverfishes");
 
-                add(MODULE_ID + ".require_mods.tip", TipColors.RED+"Require another mod to be used at full potential");
-                add(MODULE_ID + ".require_mods.machines", TipColors.RED+"- Synergy Machines");
-                add(MODULE_ID + ".require_mods.vintage_tech", TipColors.RED+"- Vintage Tech");
-                add(MODULE_ID + ".require_mods.alchemia", TipColors.RED+"- Alchemia");//TODO
-
+                ModAddonUtil.Requirements.datagen(this::add);
 
                 // jade related
                 add(MODULE_ID + ".jade.textual_delay.time.left",
