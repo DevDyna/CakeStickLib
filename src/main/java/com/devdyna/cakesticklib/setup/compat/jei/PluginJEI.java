@@ -5,13 +5,15 @@ import static com.devdyna.cakesticklib.CakeStickLib.MODULE_ID;
 import java.util.Collections;
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper;
-import com.devdyna.cakesticklib.api.compat.jei.JeiExclusionUtils;
+import com.devdyna.cakesticklib.api.compat.jei.*;
 import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper.Alias;
 import com.devdyna.cakesticklib.api.gui.BaseScreen;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Client;
+import com.devdyna.cakesticklib.setup.common.recipes.item_replace.ReplaceItemRecipe;
+import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeRecipe;
 import com.devdyna.cakesticklib.setup.compat.jei.categories.*;
+import com.devdyna.cakesticklib.setup.compat.jei.extensions.*;
 import com.devdyna.cakesticklib.setup.registry.*;
 
 import mezz.jei.api.IModPlugin;
@@ -23,6 +25,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
@@ -105,6 +108,7 @@ public class PluginJEI implements IModPlugin {
         var crafting = r.getCraftingCategory();
 
         crafting.addExtension(DurabilityConsumeRecipe.class, new DurabilityExtension(h));
+        crafting.addExtension(ReplaceItemRecipe.class, new ReplaceItemExtension(h));
     }
 
     @SuppressWarnings("unused")
