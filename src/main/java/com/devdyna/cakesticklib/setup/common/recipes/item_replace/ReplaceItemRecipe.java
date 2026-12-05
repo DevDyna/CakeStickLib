@@ -64,6 +64,10 @@ public class ReplaceItemRecipe extends NormalCraftingRecipe {
                 return filters;
         }
 
+        public boolean isSingleItem() {
+                return getFilters().size() + getItems().size() == 1;
+        }
+
         public ItemStackTemplate getResult() {
                 return result;
         }
