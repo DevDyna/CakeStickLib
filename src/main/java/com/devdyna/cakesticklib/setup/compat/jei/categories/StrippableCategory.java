@@ -23,7 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-public class StrippableCategory extends BaseCategory<Strippable> implements JeiModifierHandler<Strippable> {
+public class StrippableCategory extends BaseCategory<Strippable> implements JeiModifierHandler<Strippable>  {
 
     public StrippableCategory(IGuiHelper h) {
         super(h);
