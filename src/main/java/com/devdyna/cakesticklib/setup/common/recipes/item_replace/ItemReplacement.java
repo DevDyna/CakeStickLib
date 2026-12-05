@@ -30,8 +30,8 @@ public class ItemReplacement {
     public ItemStackTemplate getResult() {
         return result;
     }
-    
-@Deprecated
+
+    @Deprecated
     public boolean test(ItemStack stack) {
         return base.test(stack);
     }
