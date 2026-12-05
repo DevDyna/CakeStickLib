@@ -44,6 +44,10 @@ public class ItemReplacement {
         return base.test(stack);
     }
 
+    public boolean isNotConsume() {
+        return base.test(result.create().copy());
+    }
+
     public static final MapCodec<ItemReplacement> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
 
             Ingredient.CODEC
