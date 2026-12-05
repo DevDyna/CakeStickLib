@@ -29,6 +29,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import com.devdyna.cakesticklib.setup.compat.jei.recipes.*;
 
 @JeiPlugin
 public class PluginJEI implements IModPlugin {
@@ -62,9 +63,9 @@ public class PluginJEI implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration r) {
 
-        r.addRecipes(CopperOxidationCategory.TYPE, JeiRecipes.CopperOxidation.all());
+        r.addRecipes(CopperOxidationCategory.TYPE, CopperOxidation.all());
 
-        r.addRecipes(StrippableCategory.TYPE, JeiRecipes.Strippable.all());
+        r.addRecipes(StrippableCategory.TYPE, Strippable.all());
 
     }
 
