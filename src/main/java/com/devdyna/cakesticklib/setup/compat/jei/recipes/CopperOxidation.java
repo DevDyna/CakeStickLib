@@ -1,6 +1,8 @@
-package com.devdyna.cakesticklib.setup.compat.jei;
+package com.devdyna.cakesticklib.setup.compat.jei.recipes;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 import com.devdyna.cakesticklib.api.utils.OxidationStatus;
 import com.devdyna.cakesticklib.api.utils.x;
@@ -15,25 +17,7 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.neoforged.neoforge.common.DataMapHooks;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
-public class JeiRecipes {
-
-        public record Strippable(Block input, Block output) {
-
-                @SuppressWarnings("deprecation")
-                public static final List<Strippable> all() {
-                        return x.getBlocks(NeoForgeDataMaps.STRIPPABLES)
-                                        .stream()
-                                        .filter(Optional::isPresent)
-                                        .map(Optional::get)
-                                        .map(Reference::value)
-                                        .map(i -> new Strippable(i,
-                                                        i.builtInRegistryHolder().getData(NeoForgeDataMaps.STRIPPABLES)
-                                                                        .strippedBlock()))
-                                        .toList();
-                }
-        }
-
-        public record CopperOxidation(OxidationStatus oxidationType, Ingredient catalyst, Block input, Block output,
+public record CopperOxidation(OxidationStatus oxidationType, Ingredient catalyst, Block input, Block output,
                         boolean isCopper) {
 
                 public static final List<Block> OXIDIZABLES = x.getBlocks(NeoForgeDataMaps.OXIDIZABLES)
@@ -88,5 +72,3 @@ public class JeiRecipes {
                 }
 
         }
-
-}

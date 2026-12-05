@@ -6,10 +6,7 @@ import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.api.attachments.blockentity.TickerDelay;
 import com.devdyna.cakesticklib.api.attachments.blockentity.TickerDelay.TimerStyle;
-import com.devdyna.cakesticklib.api.utils.StringUtil;
-import com.devdyna.cakesticklib.api.utils.TimeUtil;
-import com.devdyna.cakesticklib.api.utils.TipColors;
-import com.devdyna.cakesticklib.api.utils.x;
+import com.devdyna.cakesticklib.api.utils.*;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -73,7 +70,7 @@ public class TextualRecipeProvider {
                             (r.multiplier() >= 1.0f ? TipColors.GREEN : TipColors.RED)
                                     + ((r.multiplier() > 0 && r.multiplier() < 0.1)
                                             ? "⅟" + ((int) (1f / r.multiplier()))
-                                            : StringUtil.cut(r.multiplier()))))
+                                            : MathUtils.cut(r.multiplier()))))
                     .append(
                             Component.translatable(
                                     MODULE_ID + ".jade.textual_delay.time." + (r.timer() < 10 ? "empty" : "left"),

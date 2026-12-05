@@ -36,12 +36,14 @@ public class StringUtil {
         return format;
     }
 
+    @Deprecated
     public static float cut(float v, float p) {
-        return Math.round(v * p) / p;
+        return MathUtils.cut(v,p);
     }
 
+    @Deprecated
     public static float cut(float v) {
-        return cut(v, 100f);
+        return MathUtils.cut(v);
     }
 
     private static final String CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";

@@ -30,8 +30,8 @@ public class ItemReplacement {
     public ItemStackTemplate getResult() {
         return result;
     }
-    
-@Deprecated
+
+    @Deprecated
     public boolean test(ItemStack stack) {
         return base.test(stack);
     }
@@ -42,6 +42,10 @@ public class ItemReplacement {
 
     public boolean isBase(ItemStack stack) {
         return base.test(stack);
+    }
+
+    public boolean isNotConsume() {
+        return base.test(result.create().copy());
     }
 
     public static final MapCodec<ItemReplacement> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(

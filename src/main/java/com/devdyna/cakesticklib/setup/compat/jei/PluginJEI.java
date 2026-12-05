@@ -5,13 +5,15 @@ import static com.devdyna.cakesticklib.CakeStickLib.MODULE_ID;
 import java.util.Collections;
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper;
-import com.devdyna.cakesticklib.api.compat.jei.JeiExclusionUtils;
+import com.devdyna.cakesticklib.api.compat.jei.*;
 import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper.Alias;
 import com.devdyna.cakesticklib.api.gui.BaseScreen;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.Client;
+import com.devdyna.cakesticklib.setup.common.recipes.item_replace.ReplaceItemRecipe;
+import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeRecipe;
 import com.devdyna.cakesticklib.setup.compat.jei.categories.*;
+import com.devdyna.cakesticklib.setup.compat.jei.extensions.*;
 import com.devdyna.cakesticklib.setup.registry.*;
 
 import mezz.jei.api.IModPlugin;
@@ -23,12 +25,14 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import com.devdyna.cakesticklib.setup.compat.jei.recipes.*;
 
 @JeiPlugin
 public class PluginJEI implements IModPlugin {
@@ -62,9 +66,9 @@ public class PluginJEI implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration r) {
 
-        r.addRecipes(CopperOxidationCategory.TYPE, JeiRecipes.CopperOxidation.all());
+        r.addRecipes(CopperOxidationCategory.TYPE, CopperOxidation.all());
 
-        r.addRecipes(StrippableCategory.TYPE, JeiRecipes.Strippable.all());
+        r.addRecipes(StrippableCategory.TYPE, Strippable.all());
 
     }
 
@@ -96,6 +100,15 @@ public class PluginJEI implements IModPlugin {
 
         JEIAliasesHelper.addAlias(r, List.of(LibItems.DYNAMITE),
                 Alias.TNT_LIKE, Alias.MINING_TOOL);
+    }
+
+    @Override
+    public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration r) {
+        var h = r.getJeiHelpers().getGuiHelper();
+        var crafting = r.getCraftingCategory();
+
+        crafting.addExtension(DurabilityConsumeRecipe.class, new DurabilityExtension(h));
+        crafting.addExtension(ReplaceItemRecipe.class, new ReplaceItemExtension(h));
     }
 
     @SuppressWarnings("unused")

@@ -64,6 +64,10 @@ public class ReplaceItemRecipe extends NormalCraftingRecipe {
                 return filters;
         }
 
+        public boolean isSingleItem() {
+                return getFilters().size() + getItems().size() == 1;
+        }
+
         public ItemStackTemplate getResult() {
                 return result;
         }
@@ -167,8 +171,7 @@ public class ReplaceItemRecipe extends NormalCraftingRecipe {
                 return PlacementInfo.create(ingredients);
         }
 
-        @Override
-        public List<RecipeDisplay> display() {
+        public List<SlotDisplay> getDisplayFilterSlots() {
 
                 List<SlotDisplay> inputs = new ArrayList<>();
 
@@ -176,35 +179,42 @@ public class ReplaceItemRecipe extends NormalCraftingRecipe {
 
                         List<ItemStack> baseItems = new ArrayList<>();
 
-                        var replace = filter.getResult()
-                                        .create()
-                                        .copy();
+                        var replacement = filter.getResult().create().copy();
 
                         for (var item : x.getItemStacksFromIngredient(filter.getBase())) {
 
-                                if (filter.getBase().test(replace))
-                                        LoreTweaker.advancedLore(item,
+                                if (filter.getBase().test(replacement))
+                                        LoreTweaker.advancedLore(
+                                                        item,
                                                         Component.translatable(MODULE_ID + ".ui.dont_consume"),
                                                         Style.EMPTY.withColor(ChatFormatting.RED));
-
                                 else
-                                        LoreTweaker.advancedLore(item,
-                                                        Component.translatable(MODULE_ID
-                                                                        + ".jei.recipe.item_replace.remainder",
-                                                                        replace.getHoverName()),
+                                        LoreTweaker.advancedLore(
+                                                        item,
+                                                        Component.translatable(
+                                                                        MODULE_ID + ".jei.recipe.item_replace.remainder",
+                                                                        replacement.getHoverName()),
                                                         Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE));
 
                                 baseItems.add(item);
                         }
 
-                        inputs.add(new SlotDisplay.Composite(Arrays.asList(baseItems.stream()
-                                        .map(i -> new SlotDisplay.ItemStackSlotDisplay(x.itemTemplate(i)))
-                                        .toArray(SlotDisplay[]::new))));
+                        inputs.add(new SlotDisplay.Composite(
+                                        Arrays.asList(
+                                                        baseItems.stream()
+                                                                        .map(i -> new SlotDisplay.ItemStackSlotDisplay(
+                                                                                        x.itemTemplate(i)))
+                                                                        .toArray(SlotDisplay[]::new))));
                 }
 
                 inputs.addAll(items.stream().map(Ingredient::display).toList());
 
-                return List.of(new ShapelessCraftingRecipeDisplay(inputs,
+                return inputs;
+        }
+
+        @Override
+        public List<RecipeDisplay> display() {
+                return List.of(new ShapelessCraftingRecipeDisplay(getDisplayFilterSlots(),
                                 new SlotDisplay.ItemStackSlotDisplay(result),
                                 new SlotDisplay.ItemSlotDisplay(Items.CRAFTING_TABLE)));
         }

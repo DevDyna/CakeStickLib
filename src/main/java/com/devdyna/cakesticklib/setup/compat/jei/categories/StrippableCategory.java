@@ -4,7 +4,7 @@ import com.devdyna.cakesticklib.api.compat.jei.*;
 import com.devdyna.cakesticklib.api.primitive.Size;
 import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
-import com.devdyna.cakesticklib.setup.compat.jei.JeiRecipes.Strippable;
+import com.devdyna.cakesticklib.setup.compat.jei.recipes.Strippable;
 import static com.devdyna.cakesticklib.CakeStickLib.MODULE_ID;
 
 import org.jspecify.annotations.Nullable;
@@ -23,7 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-public class StrippableCategory extends BaseCategory<Strippable> implements JeiModifierHandler<Strippable> {
+public class StrippableCategory extends BaseCategory<Strippable> implements JeiModifierHandler<Strippable>  {
 
     public StrippableCategory(IGuiHelper h) {
         super(h);

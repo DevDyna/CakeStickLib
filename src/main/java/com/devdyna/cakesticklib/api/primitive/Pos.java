@@ -8,7 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /**
- * Similar to <code>net.minecraft.core.BlockPos</code> but specialized on
+ * Similar to <code>net.minecraft.core.BlockPos</code> or <code>net.minecraft.client.renderer.Rect2i</code> but specialized on
  * element inclusion
  */
 public class Pos {

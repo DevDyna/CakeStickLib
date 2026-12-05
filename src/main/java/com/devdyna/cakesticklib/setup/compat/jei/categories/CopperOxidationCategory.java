@@ -4,7 +4,7 @@ import com.devdyna.cakesticklib.api.compat.jei.*;
 import com.devdyna.cakesticklib.api.primitive.Size;
 import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
-import com.devdyna.cakesticklib.setup.compat.jei.JeiRecipes.CopperOxidation;
+import com.devdyna.cakesticklib.setup.compat.jei.recipes.CopperOxidation;
 import com.devdyna.cakesticklib.setup.registry.*;
 import static com.devdyna.cakesticklib.CakeStickLib.MODULE_ID;
 
