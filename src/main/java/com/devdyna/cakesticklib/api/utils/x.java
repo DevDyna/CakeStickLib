@@ -21,14 +21,18 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 import java.util.Arrays;
@@ -708,6 +712,36 @@ public class x {
 
         public static ResourceKey<Recipe<?>> recipe(Identifier rl) {
             return key(Registries.RECIPE, rl);
+        }
+
+        public static class worldgen {
+            public static class biome {
+                public static ResourceKey<BiomeModifier> modifier(String mod, String path) {
+                    return modifier(x.rl(mod, path));
+                }
+
+                public static ResourceKey<BiomeModifier> modifier(Identifier rl) {
+                    return key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, rl);
+                }
+            }
+
+            public static class feature {
+                public static ResourceKey<ConfiguredFeature<?, ?>> config(String mod, String path) {
+                    return config(x.rl(mod, path));
+                }
+
+                public static ResourceKey<ConfiguredFeature<?, ?>> config(Identifier rl) {
+                    return key(Registries.CONFIGURED_FEATURE, rl);
+                }
+
+                public static ResourceKey<PlacedFeature> placed(String mod, String path) {
+                    return placed(x.rl(mod, path));
+                }
+
+                public static ResourceKey<PlacedFeature> placed(Identifier rl) {
+                    return key(Registries.PLACED_FEATURE, rl);
+                }
+            }
         }
     }
 
