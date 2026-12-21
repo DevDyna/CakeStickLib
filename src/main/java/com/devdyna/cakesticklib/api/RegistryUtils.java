@@ -47,11 +47,6 @@ public class RegistryUtils {
         }
 
         /**
-         * register an block + item
-         * 
-         * @param be  zBlockEntities.zTiles
-         * @param sup () -> new Builder
-         * @param b   Blocks.zBlock
          * @deprecated
          */
         @Deprecated(forRemoval = true)
