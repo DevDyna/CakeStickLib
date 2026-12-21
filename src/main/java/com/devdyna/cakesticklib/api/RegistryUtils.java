@@ -111,16 +111,22 @@ public class RegistryUtils {
                                                 Arrays.stream(validBlocks).map(Supplier::get).toArray(Block[]::new)));
         }
 
+        // use x.key
+        @Deprecated
         public static ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String modname, String id) {
-                return ResourceKey.create(Registries.CONFIGURED_FEATURE, x.rl(modname, id));
+                return x.key.worldgen.feature.config(modname, id);
         }
 
+        // use x.key
+        @Deprecated
         public static ResourceKey<PlacedFeature> createPlacedFeature(String modname, String id) {
-                return ResourceKey.create(Registries.PLACED_FEATURE, x.rl(modname, id));
+                return x.key.worldgen.feature.placed(modname, id);
         }
 
+        // use x.key
+        @Deprecated
         public static ResourceKey<BiomeModifier> createBiomeModifier(String modname, String id) {
-                return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, x.rl(modname, id));
+                return x.key.worldgen.biome.modifier(modname, id);
         }
 
         public static Item[] getItems(DeferredRegister.Items items) {
