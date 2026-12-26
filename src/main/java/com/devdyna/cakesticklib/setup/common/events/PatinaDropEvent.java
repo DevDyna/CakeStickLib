@@ -28,13 +28,13 @@ public class PatinaDropEvent {
             if (level.isClientSide())
                 return;
 
-            if (!Config.COPPER_SCRAPPING_EVENT.get())
+            if (!Config.GETTER.getBoolean(Config.Ids.COPPER_SCRAPPING_EVENT).get())
                 return;
 
             if (event.getState().getBlock() instanceof WeatheringCopper oxidize)
                 if (Arrays.asList(WeatherState.values()).indexOf(oxidize.getAge()) > 0)
                     if (RandomUtil.rnd50(level))
-                        Block.popResource(level, event.getPos().relative(event.getContext().getClickedFace()),
+                        Block.popResourceFromFace(level, event.getPos(), event.getContext().getClickedFace(),
                                 x.item(LibItems.PATINA.get(), 1 + (RandomUtil.rnd50(level) ? 1 : 0)));
 
         }

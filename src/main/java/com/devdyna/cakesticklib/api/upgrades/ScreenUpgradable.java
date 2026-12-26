@@ -11,7 +11,6 @@ import com.devdyna.cakesticklib.api.upgrades.modifiers.NumericModifier;
 import com.devdyna.cakesticklib.api.utils.LogicOperator;
 import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.UpgradeSlotBuilder;
-import com.devdyna.cakesticklib.setup.Config;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
@@ -32,16 +31,16 @@ public interface ScreenUpgradable {
 
     abstract <T extends AbstractContainerMenu> T getMenu();
 
-    
     default void renderToolTips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         getSlotBuilder().getAll().forEach((k, v) -> {
-                if (v.getPos().test(mouseX, mouseY))
-                    // if (v.getItem().isEmpty())
-                    graphics.setComponentTooltipForNextFrame(getFont(), (
-                        (showStatsWhenHoldUpgrade()
-                            ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
-                            : true)
-                             ? calculateTooltipUpgrades() : calculateTooltipStatsHolder()), mouseX, mouseY);
+            if (v.getPos().test(mouseX, mouseY))
+                // if (v.getItem().isEmpty())
+                graphics.setComponentTooltipForNextFrame(getFont(), ((showStatsWhenHoldUpgrade()
+                        ? (getItem().isEmpty() || !ModifierUtils.itemValid(getItem().get()))
+                        : true)
+                                ? calculateTooltipUpgrades()
+                                : calculateTooltipStatsHolder()),
+                        mouseX, mouseY);
 
         });
     }
@@ -114,15 +113,9 @@ public interface ScreenUpgradable {
     public static final List<UpgradeType> DEFAULT_UPGRADES = List.of(UpgradeType.ENERGY, UpgradeType.SPEED,
             UpgradeType.EJECT);
 
+    @Deprecated
     default int getConfigLimits(UpgradeType type) {
-        return switch (type) {
-            case UpgradeType.ENERGY -> Config.MACHINE_MAX_ENERGY_UPGRADES_TYPE.get();
-            case UpgradeType.SPEED -> Config.MACHINE_MAX_SPEED_UPGRADES_TYPE.get();
-            case UpgradeType.LUCK -> Config.MACHINE_MAX_LUCK_UPGRADES_TYPE.get();
-            case UpgradeType.FLUID -> Config.MACHINE_MAX_FLUID_UPGRADES_TYPE.get();
-            case UpgradeType.EJECT -> 16;
-            default -> 0;
-        };
+        return type.limit();
     }
 
     default int getInstalledUpgradesOnSlots(UpgradeType type) {

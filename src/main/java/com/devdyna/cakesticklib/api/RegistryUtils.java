@@ -30,7 +30,6 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class RegistryUtils {
 
@@ -47,11 +46,6 @@ public class RegistryUtils {
         }
 
         /**
-         * register an block + item
-         * 
-         * @param be  zBlockEntities.zTiles
-         * @param sup () -> new Builder
-         * @param b   Blocks.zBlock
          * @deprecated
          */
         @Deprecated(forRemoval = true)
@@ -69,42 +63,53 @@ public class RegistryUtils {
                 return registerItemBlock(blockname, () -> new Block(BlockBehaviour.Properties.of()), b, i);
         }
 
-        /**
-         * create an itemtag
-         */
+        public static class Tags {
+
+                public static TagKey<Item> item(String mod, String name) {
+                        return TagKey.create(BuiltInRegistries.ITEM.key(), x.rl(mod, name));
+                }
+
+                public static TagKey<Block> block(String mod, String name) {
+                        return TagKey.create(BuiltInRegistries.BLOCK.key(), x.rl(mod, name));
+                }
+
+                public static TagKey<Fluid> fluid(String mod, String name) {
+                        return TagKey.create(BuiltInRegistries.FLUID.key(), x.rl(mod, name));
+                }
+
+                public static TagKey<EntityType<?>> entity(String mod, String name) {
+                        return TagKey.create(Registries.ENTITY_TYPE, x.rl(mod, name));
+                }
+
+                public static TagKey<Biome> biome(String mod, String name) {
+                        return TagKey.create(Registries.BIOME, x.rl(mod, name));
+                }
+
+        }
+
+        @Deprecated
         public static TagKey<Item> tagItem(String modname, String id) {
-                return TagKey.create(BuiltInRegistries.ITEM.key(),
-                                x.rl(modname, id));
+                return Tags.item(modname, id);
         }
 
-        /**
-         * create an blocktag
-         */
+        @Deprecated
         public static TagKey<Block> tagBlock(String modname, String id) {
-                return TagKey.create(BuiltInRegistries.BLOCK.key(),
-                                x.rl(modname, id));
+                return Tags.block(modname, id);
         }
 
-        /**
-         * create an fluidtag
-         */
+        @Deprecated
         public static TagKey<Fluid> tagFluid(String modname, String id) {
-                return TagKey.create(BuiltInRegistries.FLUID.key(),
-                                x.rl(modname, id));
+                return Tags.fluid(modname, id);
         }
 
-        /**
-         * create an entity tag
-         */
+        @Deprecated
         public static TagKey<EntityType<?>> tagEntity(String modname, String id) {
-                return TagKey.create(Registries.ENTITY_TYPE, x.rl(modname, id));
+                return Tags.entity(modname, id);
         }
 
-        /**
-         * create an biome tag
-         */
+        @Deprecated
         public static TagKey<Biome> tagBiome(String modname, String id) {
-                return TagKey.create(Registries.BIOME, x.rl(modname, id));
+                return Tags.biome(modname, id);
         }
 
         public static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> createBlockEntity(
@@ -116,16 +121,22 @@ public class RegistryUtils {
                                                 Arrays.stream(validBlocks).map(Supplier::get).toArray(Block[]::new)));
         }
 
+        // use x.key
+        @Deprecated
         public static ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String modname, String id) {
-                return ResourceKey.create(Registries.CONFIGURED_FEATURE, x.rl(modname, id));
+                return x.key.worldgen.feature.config(modname, id);
         }
 
+        // use x.key
+        @Deprecated
         public static ResourceKey<PlacedFeature> createPlacedFeature(String modname, String id) {
-                return ResourceKey.create(Registries.PLACED_FEATURE, x.rl(modname, id));
+                return x.key.worldgen.feature.placed(modname, id);
         }
 
+        // use x.key
+        @Deprecated
         public static ResourceKey<BiomeModifier> createBiomeModifier(String modname, String id) {
-                return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, x.rl(modname, id));
+                return x.key.worldgen.biome.modifier(modname, id);
         }
 
         public static Item[] getItems(DeferredRegister.Items items) {

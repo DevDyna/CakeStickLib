@@ -16,46 +16,54 @@ public class JEIAliasesHelper {
     public static enum Alias {
 
         // redstone
-        HOPPER(MODULE_ID + ".jei.alias.redstone.hopper"),
-        REDSTONE_SENSIBLE(MODULE_ID + ".jei.alias.redstone.sensible"),
-        REDSTONE_TIMER(MODULE_ID + ".jei.alias.redstone.timer"),
-        REDSTONE_COMPONENT(MODULE_ID + ".jei.alias.redstone.component"),
+        HOPPER(MODULE_ID + ".jei.alias.redstone.hopper","Hopper"),
+        REDSTONE_SENSIBLE(MODULE_ID + ".jei.alias.redstone.sensible","Redstone Sensible"),
+        REDSTONE_TIMER(MODULE_ID + ".jei.alias.redstone.timer","Redstone clock"),
+        REDSTONE_COMPONENT(MODULE_ID + ".jei.alias.redstone.component","Redstone component"),
 
         // entity related
-        ENTITY_KILLER(MODULE_ID + ".jei.alias.entity.killer"),
-        ENTITY_FAKEPLAYER(MODULE_ID + ".jei.alias.entity.fakeplayer"),
-        ENTITY_MOVER(MODULE_ID + ".jei.alias.entity.mover"),
+        ENTITY_KILLER(MODULE_ID + ".jei.alias.entity.killer","Entity killer"),
+        ENTITY_FAKEPLAYER(MODULE_ID + ".jei.alias.entity.fakeplayer","FakePlayer"),
+        ENTITY_MOVER(MODULE_ID + ".jei.alias.entity.mover","Entity Mover"),
 
         // machine related
-        ITEM_COLLECTOR(MODULE_ID + ".jei.alias.item.collector"),
-        BLOCK_BREAKER(MODULE_ID + ".jei.alias.block.break"),
-        TIMER(MODULE_ID + ".jei.alias.timer"),
-        ENERGY_GENERATOR(MODULE_ID + ".jei.alias.generator.energy"),
-        ITEM_REPAIRER(MODULE_ID + ".jei.alias.item.repairer"),
-        TRASH_CAN(MODULE_ID + ".jei.alias.trash_can"),
-        FLUID_BUFFER(MODULE_ID + ".jei.alias.buffer.fluid"),
-        ENERGY_BUFFER(MODULE_ID + ".jei.alias.buffer.energy"),
-        ITEM_BUFFER(MODULE_ID + ".jei.alias.buffer.item"),
+        ITEM_COLLECTOR(MODULE_ID + ".jei.alias.item.collector","Item Collector"),
+        BLOCK_BREAKER(MODULE_ID + ".jei.alias.block.break","Block Breaker"),
+        TIMER(MODULE_ID + ".jei.alias.timer","Timer"),
+        ENERGY_GENERATOR(MODULE_ID + ".jei.alias.generator.energy","Energy Generator"),
+        ITEM_REPAIRER(MODULE_ID + ".jei.alias.item.repairer","Item Repairer"),
+        TRASH_CAN(MODULE_ID + ".jei.alias.trash_can","Trash Can"),
+        FLUID_BUFFER(MODULE_ID + ".jei.alias.buffer.fluid","Fluid storage buffer"),
+        ENERGY_BUFFER(MODULE_ID + ".jei.alias.buffer.energy","Energy storage buffer"),
+        ITEM_BUFFER(MODULE_ID + ".jei.alias.buffer.item","Item storage buffer"),
 
         // misc
-        TREE_CUTTER(MODULE_ID + ".jei.alias.tree.cutter"),
-        TREE_FELLER(MODULE_ID + ".jei.alias.tree.feller"),
-        DRILL(MODULE_ID + ".jei.alias.drill"),
-        MINER(MODULE_ID + ".jei.alias.miner"),
-        ETHEREAL(MODULE_ID + ".jei.alias.ethereal_block"),
-        MINING_TOOL(MODULE_ID + ".jei.alias.mining.tool"),
-        TNT_LIKE(MODULE_ID + ".jei.alias.tnt_like"),
+        TREE_CUTTER(MODULE_ID + ".jei.alias.tree.cutter","Tree cutter"),
+        TREE_FELLER(MODULE_ID + ".jei.alias.tree.feller","Tree feller"),
+        DRILL(MODULE_ID + ".jei.alias.drill","Drill"),
+        MINER(MODULE_ID + ".jei.alias.miner","Miner"),
+        ETHEREAL(MODULE_ID + ".jei.alias.ethereal_block","Ethereal"),
+        MINING_TOOL(MODULE_ID + ".jei.alias.mining.tool","Mining tool"),
+        TNT_LIKE(MODULE_ID + ".jei.alias.tnt_like","TNT like"),
+        BACKPACK(MODULE_ID + ".jei.alias.backpack","Backpack like"),
+        BUNDLE(MODULE_ID + ".jei.alias.bundle","Bundle like"),
 
         ;
 
         private String k;
+        private String t;
 
-        Alias(String k) {
+        Alias(String k,String t) {
             this.k = k;
+            this.t=t;
         }
 
         public String key() {
             return k;
+        }
+
+        public String traslated() {
+            return t;
         }
 
     }

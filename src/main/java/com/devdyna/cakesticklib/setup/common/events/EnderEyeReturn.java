@@ -22,7 +22,7 @@ public class EnderEyeReturn {
         var hand = event.getHand();
 
         if (state.is(Blocks.END_PORTAL_FRAME) && state.getValue(EndPortalFrameBlock.HAS_EYE)
-                && Config.ENDER_EYE_RETURN_EVENT.get() && item.isEmpty() && hand.equals(InteractionHand.MAIN_HAND)) {
+                && Config.GETTER.getBoolean(Config.Ids.ENDER_EYE_RETURN_EVENT).get() && item.isEmpty() && hand.equals(InteractionHand.MAIN_HAND)) {
             player.swing(hand);
             player.setItemInHand(hand, x.item(Items.ENDER_EYE));
             level.playSound(player, pos, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1.0F, 0.6F);

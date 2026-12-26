@@ -3,6 +3,7 @@ package com.devdyna.cakesticklib.api.datagen;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.devdyna.cakesticklib.api.datagen.base.DataTriggerableGenerator;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.mojang.datafixers.util.Pair;
 
@@ -12,17 +13,14 @@ import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 
-//TODO API : unify with RecipeGenerator when possible
-public interface AdvancementGenerator {
+public interface AdvancementGenerator extends DataTriggerableGenerator {
 
         public class VanillaAdvancments {
                 public static final String ADVENTURING_TIME = "minecraft:adventure/adventuring_time";
@@ -153,21 +151,16 @@ public interface AdvancementGenerator {
                 public static final String UPGRADE_TOOLS = "minecraft:story/upgrade_tools";
         }
 
-        // abstract HolderGetter<Item> getItems();
-
-        abstract String getModName();
-
         default Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike item) {
-                return InventoryChangeTrigger.TriggerInstance.hasItems(item);
+                return has(item.asItem());
         }
 
-        default Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemPredicate item) {
-                return InventoryChangeTrigger.TriggerInstance.hasItems(item);
+        default String getHasName(ItemLike i) {
+                return "has_" + x.name(i);
         }
 
-        default Criterion<InventoryChangeTrigger.TriggerInstance> has(HolderLookup.Provider p, TagKey<Item> tag) {
-                return InventoryChangeTrigger.TriggerInstance
-                                .hasItems(ItemPredicate.Builder.item().of(p.lookupOrThrow(Registries.ITEM), tag));
+        default String getHasName(TagKey<Item> tag) {
+                return "has_" + x.name(tag);
         }
 
         default String getCraftItem(String i) {
@@ -175,6 +168,10 @@ public interface AdvancementGenerator {
         }
 
         default String getCraftItem(ItemLike i) {
+                return getCraftItem(x.name(i));
+        }
+
+        default String getCraftItem(TagKey<Item> i) {
                 return getCraftItem(x.name(i));
         }
 
@@ -186,6 +183,10 @@ public interface AdvancementGenerator {
                 return AdvancementRequirements.allOf(List.of(getCraftItem(i)));
         }
 
+        default AdvancementRequirements getRequireCraft(TagKey<Item> i) {
+                return AdvancementRequirements.allOf(List.of(getCraftItem(i)));
+        }
+
         default AdvancementHolder simpleTask(AdvancementHolder parent, ItemLike item, String path,
                         Consumer<AdvancementHolder> c) {
                 return AdvancementsUtils.getExistingParent(parent, item,
@@ -193,6 +194,26 @@ public interface AdvancementGenerator {
                                 .addCriterion(getCraftItem(item), has(item))
                                 .requirements(getRequireCraft(item))
                                 .save(c, path + x.name(item));
+        }
+
+        default AdvancementHolder simpleTask(AdvancementHolder parent, TagKey<Item> criteria, ItemLike icon,
+                        String path,
+                        Consumer<AdvancementHolder> c, HolderLookup.Provider p) {
+                return AdvancementsUtils.getExistingParent(parent, icon,
+                                getModName(), x.name(criteria), AdvancementType.TASK, true, true, false)
+                                .addCriterion(getCraftItem(criteria), has(p, criteria))
+                                .requirements(getRequireCraft(criteria))
+                                .save(c, path + x.name(criteria));
+        }
+
+        default AdvancementHolder simpleTask(String parent, TagKey<Item> criteria, ItemLike icon,
+                        String path,
+                        Consumer<AdvancementHolder> c, HolderLookup.Provider p) {
+                return AdvancementsUtils.getExistingParent(parent, icon,
+                                getModName(), x.name(criteria), AdvancementType.TASK, true, true, false)
+                                .addCriterion(getCraftItem(criteria), has(p, criteria))
+                                .requirements(getRequireCraft(criteria))
+                                .save(c, path + x.name(criteria));
         }
 
         default AdvancementHolder simpleTask(Pair<AdvancementHolder, AdvancementHolder> parent, ItemLike item,

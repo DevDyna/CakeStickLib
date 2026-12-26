@@ -1,106 +1,115 @@
 package com.devdyna.cakesticklib.api.config;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
+
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
 
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
-import net.neoforged.neoforge.common.ModConfigSpec.DoubleValue;
-import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
+import net.neoforged.neoforge.common.ModConfigSpec.*;
 
-//TODO experimental
 public class ConfigBuilder {
 
-    private ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
-    private Map<String, String> keys = new HashMap<>();
-    private Map<String, String> chapters = new HashMap<>();
+    private final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    private Type type;
+    private final Map<String, String> titles = new HashMap<>();
+    private final Map<String, String> chapters = new HashMap<>();
+    private final Map<String, ConfigValue<?>> values = new HashMap<>();
 
-    public ConfigBuilder(ModConfig.Type type) {
-        BUILDER = new ModConfigSpec.Builder();
-        this.type = type;
+    private final String prefix;
+
+    public static ConfigBuilder of(String mod) {
+        return new ConfigBuilder(mod);
+    }
+
+    public ConfigBuilder(String mod) {
+        this.prefix = mod + ".configuration.";
     }
 
     public ConfigBuilder push(String key, String display) {
-        chapters.put(key, display);
+        chapters.put(prefix + key, display);
+        BUILDER.push(key);
         return this;
     }
 
     public ConfigBuilder pop() {
+        BUILDER.pop();
         return this;
     }
 
-    /**
-     * max = Integer.MAX_VALUE
-     */
-    public IntValue keyInt(String key, String display, int base, int min) {
-        return keyInt(key, display, base, min, Integer.MAX_VALUE);
-    }
-
-    /**
-     * min = 1<br/>
-     * <br/>
-     * max = Integer.MAX_VALUE
-     */
-    public IntValue keyInt(String key, String display, int base) {
-        return keyInt(key, display, base, 1);
-    }
-
-    public IntValue keyInt(String key, String display, int base, int min, int max) {
-        keys.put(key, display);
-        return ConfigUtils.num(BUILDER, display, key, base, min, max);
-    }
-
-    /**
-     * max = Integer.MAX_VALUE
-     */
-    public DoubleValue keyDouble(String key, String display, double base, double min) {
-        return keyDouble(key, display, base, min, Integer.MAX_VALUE);
-    }
-
-    /**
-     * min = 1<br/>
-     * <br/>
-     * max = Integer.MAX_VALUE
-     */
-    public DoubleValue keyDouble(String key, String display, double base) {
-        return keyDouble(key, display, base, 1);
-    }
-
-    public DoubleValue keyDouble(String key, String display, double base, double min, double max) {
-        keys.put(key, display);
-        return ConfigUtils.numFloat(BUILDER, display, key, base, min, max);
-    }
-
-    /**
-     * default = false
-     */
-    public BooleanValue keyBoolean(String key, String display) {
-        return keyBoolean(key, display, false);
-    }
-
-    public BooleanValue keyBoolean(String key, String display, boolean value) {
-        keys.put(key, display);
-        return ConfigUtils.bool(BUILDER, display, key, value);
-    }
-
-    public <T> T keyCustom(String key, String display, Function<ModConfigSpec.Builder, T> builder) {
-        keys.put(key, display);
-        return builder.apply(BUILDER.comment(display));
-    }
-
-    public void register(ModContainer c) {
+    public void register(ModConfig.Type type, ModContainer c) {
         c.registerConfig(type, BUILDER.build());
     }
 
-    public <T extends LangGenerators> void datagen(T gen) {
-        chapters.forEach((k, v) -> gen.addConfigTitle(k, v));
-        keys.forEach((k, v) -> gen.addConfigEntry(k, v));
+    public <T extends ConfigValue<?>> ConfigBuilder key(String key, String title, String display,
+            Function<ModConfigSpec.Builder, T> builder) {
+        titles.put(prefix + key, title);
+        values.put(key, builder.apply(BUILDER.comment(display)));
+        return this;
+    }
+
+    public ConfigBuilder keyBoolean(String key, String title, String display, boolean base) {
+        return key(key, title, display, b -> b.define(key, base));
+    }
+
+    public ConfigBuilder keyInt(String key, String title, String display, int base, int min, int max) {
+        return key(key, title, display, b -> b.defineInRange(key, base, min, max));
+    }
+
+    public ConfigBuilder keyDouble(String key, String title, String display, double base, double min, double max) {
+        return key(key, title, display, b -> b.defineInRange(key, base, min, max));
+    }
+
+    public ConfigBuilder keyString(String key, String title, String display, String base) {
+        return key(key, title, display, b -> b.define(key, base));
+    }
+
+    public Getter getter() {
+        return new Getter(values, titles, chapters);
+    }
+
+    public class Getter {
+
+        private final Map<String, ConfigValue<?>> values;
+        private final Map<String, String> titles;
+        private final Map<String, String> chapters;
+
+        Getter(Map<String, ConfigValue<?>> values, Map<String, String> titles, Map<String, String> chapters) {
+            this.values = Map.copyOf(values);
+            this.titles = Map.copyOf(titles);
+            this.chapters = Map.copyOf(chapters);
+        }
+
+        private <T extends ConfigValue<?>> T get(String key) {
+            var value = values.get(key);
+
+            if (value == null)
+                throw new IllegalArgumentException("Unknown config key: " + key);
+
+            return (T) value;
+        }
+
+        public BooleanValue getBoolean(String key) {
+            return get(key);
+        }
+
+        public IntValue getInt(String key) {
+            return get(key);
+        }
+
+        public DoubleValue getDouble(String key) {
+            return get(key);
+        }
+
+        public String getString(String key) {
+            return (String) get(key).get();
+        }
+
+        public <T extends LangGenerators> void datagen(T gen) {
+            chapters.forEach(gen::add);
+            titles.forEach(gen::add);
+        }
     }
 }

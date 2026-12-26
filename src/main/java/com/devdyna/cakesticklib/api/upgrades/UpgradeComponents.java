@@ -6,6 +6,7 @@ import java.util.Optional;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.*;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.base.BaseModifier.UseType;
 import com.devdyna.cakesticklib.api.utils.LogicOperator;
+import com.devdyna.cakesticklib.setup.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -43,21 +44,28 @@ public record UpgradeComponents(
 
     public enum UpgradeType {
 
-        SPEED(0),
-        ENERGY(1),
-        LUCK(2),
-        FLUID(3),
-        EJECT(4);
+        SPEED(0,Config.GETTER.getInt(Config.Ids.MACHINE_MAX_ENERGY_UPGRADES_TYPE).get()),
+        ENERGY(1,Config.GETTER.getInt(Config.Ids.MACHINE_MAX_ENERGY_UPGRADES_TYPE).get()),
+        LUCK(2,Config.GETTER.getInt(Config.Ids.MACHINE_MAX_LUCK_UPGRADES_TYPE).get()),
+        FLUID(3,Config.GETTER.getInt(Config.Ids.MACHINE_MAX_FLUID_UPGRADES_TYPE).get()),
+        EJECT(4,16);
 
         private int i;
 
-        UpgradeType(int i) {
+        private int limit;
+
+        UpgradeType(int i,int limit) {
             this.i = i;
+            this.limit = limit;
         }
 
         public int value() {
             return i;
         }
+
+       public int limit() {
+           return limit;
+       }
 
         public boolean is(UpgradeType v) {
             return this == v;

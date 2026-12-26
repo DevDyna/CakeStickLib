@@ -61,27 +61,17 @@ public interface UpgradeInstallable {
         return validSlots;
     }
 
+    @Deprecated
     default int getTypeLimiter(UpgradeType type) {
-        if (type.equals(UpgradeType.SPEED))
-            return Config.MACHINE_MAX_SPEED_UPGRADES_TYPE.get();
-        if (type.equals(UpgradeType.ENERGY))
-            return Config.MACHINE_MAX_ENERGY_UPGRADES_TYPE.get();
-        if (type.equals(UpgradeType.LUCK))
-            return Config.MACHINE_MAX_LUCK_UPGRADES_TYPE.get();
-        if (type.equals(UpgradeType.FLUID))
-            return Config.MACHINE_MAX_FLUID_UPGRADES_TYPE.get();
-        // it should be defined only as hardcoded way the limit
-        // if (type.equals(UpgradeType.EJECT))
-        // return 1;
-        return Integer.MAX_VALUE;
+        return type.limit();
     }
 
     default int calculateMaxProgress(int base) {
         List<NumericModifier> upgrades = getValues(UpgradeType.SPEED);
         float sum = upgrades == null ? 0
                 : upgrades.stream().map(NumericModifier::value).mapToInt(Integer::intValue).sum();
-        return Config.MACHINE_MAX_SPEED_UPGRADES_TYPE.get() == 0 ? base
-                : Math.max(Config.MACHINE_MINIMAL_TICK_DELAY.get(),
+        return Config.GETTER.getInt(Config.Ids.MACHINE_MAX_SPEED_UPGRADES_TYPE).get() == 0 ? base
+                : Math.max(Config.GETTER.getInt(Config.Ids.MACHINE_MINIMAL_TICK_DELAY).get(),
                         (int) (base - (base * sum / 100)));
     }
 
@@ -89,8 +79,8 @@ public interface UpgradeInstallable {
         List<NumericModifier> upgrades = getValues(UpgradeType.ENERGY);
         float sum = upgrades == null ? 0
                 : upgrades.stream().map(NumericModifier::value).mapToInt(Integer::intValue).sum();
-        return Config.MACHINE_MAX_ENERGY_UPGRADES_TYPE.get() == 0 ? base
-                : Math.max(Config.MACHINE_MINIMAL_FE_COST.get(),
+        return Config.GETTER.getInt(Config.Ids.MACHINE_MAX_ENERGY_UPGRADES_TYPE).get() == 0 ? base
+                : Math.max(Config.GETTER.getInt(Config.Ids.MACHINE_MINIMAL_FE_COST).get(),
                         (int) (base + (base * sum / 100)));
     }
 
@@ -98,8 +88,8 @@ public interface UpgradeInstallable {
         List<NumericModifier> upgrades = getValues(UpgradeType.FLUID);
         float sum = upgrades == null ? 0
                 : upgrades.stream().map(NumericModifier::value).mapToInt(Integer::intValue).sum();
-        return Config.MACHINE_MAX_FLUID_UPGRADES_TYPE.get() == 0 ? base
-                : Math.max(Config.MACHINE_MINIMAL_FLUID_COST.get(),
+        return Config.GETTER.getInt(Config.Ids.MACHINE_MAX_FLUID_UPGRADES_TYPE).get() == 0 ? base
+                : Math.max(Config.GETTER.getInt(Config.Ids.MACHINE_MINIMAL_FLUID_COST).get(),
                         (int) (base + (base * sum / 100f)));
     }
 
@@ -107,9 +97,9 @@ public interface UpgradeInstallable {
         List<NumericModifier> upgrades = getValues(UpgradeType.LUCK);
         float sum = upgrades == null ? 0
                 : upgrades.stream().map(NumericModifier::value).mapToInt(Integer::intValue).sum();
-        return Config.MACHINE_MAX_LUCK_UPGRADES_TYPE.get() == 0 ? false
+        return Config.GETTER.getInt(Config.Ids.MACHINE_MAX_LUCK_UPGRADES_TYPE).get() == 0 ? false
                 : getLevel().getRandom().nextFloat() < Math.min(
-                        Config.MACHINE_MAXIMAL_LUCK.get(),
+                        Config.GETTER.getInt(Config.Ids.MACHINE_MAXIMAL_LUCK).get(),
                         (base + (sum / 100)));
     }
 

@@ -44,7 +44,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class VanillaPlants {
 
-    static int treeHarvestingBlockLimit = Config.TREE_CUTTING_LIMIT.get();
+    static int treeHarvestingBlockLimit = Config.GETTER.getInt(Config.Ids.TREE_CUTTING_LIMIT).get();
 
     public static List<List<Integer>> getTreeDirections() {
         ArrayList<List<Integer>> coordinates = new ArrayList<>();

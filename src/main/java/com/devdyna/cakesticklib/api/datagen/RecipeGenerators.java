@@ -2,6 +2,7 @@ package com.devdyna.cakesticklib.api.datagen;
 
 import java.util.function.Function;
 
+import com.devdyna.cakesticklib.api.datagen.base.DataTriggerableGenerator;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeBuilder;
 import com.devdyna.cakesticklib.setup.registry.LibItems;
@@ -27,21 +28,19 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluid;
 
-public interface RecipeGenerators {
-
-        abstract String getModName();
+public interface RecipeGenerators extends DataTriggerableGenerator {
 
         abstract HolderLookup.Provider getProvider();
 
         abstract HolderGetter<Item> getItems();
 
+
         private Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike item) {
-                return InventoryChangeTrigger.TriggerInstance.hasItems(item);
+                return has(item.asItem());
         }
 
         private Criterion<InventoryChangeTrigger.TriggerInstance> has(TagKey<Item> tag) {
-                return InventoryChangeTrigger.TriggerInstance
-                                .hasItems(ItemPredicate.Builder.item().of(getItems(), tag));
+                return has(ItemPredicate.Builder.item().of(getItems(), tag));
         }
 
         private String getConversionRecipeName(ItemLike product, ItemLike material) {

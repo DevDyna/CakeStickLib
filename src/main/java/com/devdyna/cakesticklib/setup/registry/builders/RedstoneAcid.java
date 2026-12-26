@@ -17,7 +17,7 @@ public class RedstoneAcid extends CopperReagentItem {
 
     @Override
     public Boolean getConfig() {
-        return Config.REDSTONE_ACID_EVENT.get();
+        return Config.GETTER.getBoolean(Config.Ids.REDSTONE_ACID_EVENT).get();
     }
 
 }
