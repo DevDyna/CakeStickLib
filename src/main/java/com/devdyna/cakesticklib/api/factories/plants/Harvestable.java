@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 public interface Harvestable {
 
     static boolean getConfig() {
-        return Config.HARVESTABLE_ACTION.get();
+        return Config.GETTER.getBoolean(Config.Ids.HARVESTABLE_ACTION).get();
     }
 
     boolean canHarvest(Harvestable.Context ctx);

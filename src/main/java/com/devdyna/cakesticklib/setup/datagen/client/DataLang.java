@@ -25,6 +25,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
         @Override
         protected void addTranslations() {
+                
+                //config datagen
+                Config.GETTER.datagen(this);
 
                 // core
                 LibFluids.zFluidTypes.getEntries()
@@ -161,30 +164,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                         ((v == UseType.ITEM) ? TipColors.YELLOW : TipColors.LIGHT_BLUE) + TipColors.BOLD
                                                         + v.name());
 
-                // config
-                addConfigTitle("events", "Gameplay Additions");
-                addConfigTitle("upgrades", "Machine Upgrades");
+        
+                 
 
-                addConfigKey(Config.HARVESTABLE_ACTION, "Harvestable Action");
-                addConfigKey(Config.TREE_CUTTING_LIMIT, "Tree Cutting Limit");
-                addConfigKey(Config.ENDER_EYE_RETURN_EVENT, "Eye of Ender Event");
-                addConfigKey(Config.COPPER_SCRAPPING_EVENT, "Copper Scrapping drop");
-                addConfigKey(Config.WOOD_STRIPPABLE_EVENT, "Wood Stripping drop");
-                addConfigKey(Config.REDSTONE_ACID_EVENT, "Redstone Acid use");
-                addConfigKey(Config.HONEY_SOLUTION_EVENT, "Honey Solution use");
-                addConfigKey(Config.CROOK_DROP_EVENT, "Crook Item Event");
-                addConfigKey(Config.MINED_RETURN_CRAFT_EVENT, "Tool In-World Crafting Event");
-                addConfigKey(Config.DISABLE_RESOURCE_MOD_CHECK, "Disable Unobtainable Tooltips");
-
-                addConfigKey(Config.MACHINE_MAX_SPEED_UPGRADES_TYPE, "Max Speed Modifiers");
-                addConfigKey(Config.MACHINE_MAX_ENERGY_UPGRADES_TYPE, "Max Energy Modifiers");
-                addConfigKey(Config.MACHINE_MAX_LUCK_UPGRADES_TYPE, "Max Luck Modifiers");
-                addConfigKey(Config.MACHINE_MAX_FLUID_UPGRADES_TYPE, "Max Fluid Modifiers");
-
-                addConfigKey(Config.MACHINE_MINIMAL_TICK_DELAY, "Minimal Tick Rate");
-                addConfigKey(Config.MACHINE_MINIMAL_FE_COST, "Minimal FE Cost");
-                addConfigKey(Config.MACHINE_MINIMAL_FLUID_COST, "Minimal MB Cost");
-                addConfigKey(Config.MACHINE_MAXIMAL_LUCK, "Maximal Luck");
 
                 // extra
                 add("extra.effect.minecraft.glowing",

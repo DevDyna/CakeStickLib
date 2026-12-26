@@ -28,7 +28,7 @@ public class PatinaDropEvent {
             if (level.isClientSide())
                 return;
 
-            if (!Config.COPPER_SCRAPPING_EVENT.get())
+            if (!Config.GETTER.getBoolean(Config.Ids.COPPER_SCRAPPING_EVENT).get())
                 return;
 
             if (event.getState().getBlock() instanceof WeatheringCopper oxidize)

@@ -24,7 +24,7 @@ public class HoneySolution extends CopperReagentItem {
 
     @Override
     public Boolean getConfig() {
-        return Config.HONEY_SOLUTION_EVENT.get();
+        return Config.GETTER.getBoolean(Config.Ids.HONEY_SOLUTION_EVENT).get();
     }
 
     public void getParticles(Level level, BlockPos pos) {

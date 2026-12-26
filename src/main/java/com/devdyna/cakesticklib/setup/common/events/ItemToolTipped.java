@@ -41,7 +41,7 @@ public class ItemToolTipped {
         var item = event.getItemStack();
         var tip = event.getToolTip();
 
-        if (!Config.DISABLE_RESOURCE_MOD_CHECK.get())
+        if (!Config.GETTER.getBoolean(Config.Ids.DISABLE_RESOURCE_MOD_CHECK).get())
             ModAddonUtil.Requirements.append(item, tip);
 
         if (item.getItem() instanceof CakeStick)

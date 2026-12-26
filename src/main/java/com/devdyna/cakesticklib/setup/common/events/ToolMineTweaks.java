@@ -31,14 +31,14 @@ public class ToolMineTweaks {
         if (entity instanceof Player player ? player.isCreative() : false)
             return;
 
-        if (Config.CROOK_DROP_EVENT.get())
+        if (Config.GETTER.getBoolean(Config.Ids.CROOK_DROP_EVENT).get())
             if (block.is(LibTags.Blocks.MINEABLE_WITH_CROOK) && item.is(LibTags.Items.TOOLS_LEAVES_DROP_INCREASE))
                 drops = drops.stream().map(e -> {
                     e.getItem().setCount(e.getItem().count() + (int) RandomUtil.between(level, 2, 5));
                     return e;
                 }).toList();
 
-        if (Config.MINED_RETURN_CRAFT_EVENT.get())
+        if (Config.GETTER.getBoolean(Config.Ids.MINED_RETURN_CRAFT_EVENT).get())
             if (!block.is(LibTags.Blocks.IGNORE_MINEABLE_WITH_CRAFTING_TOOLS)
                     && item.is(LibTags.Items.TOOLS_MINING_CRAFTING)) {
 
