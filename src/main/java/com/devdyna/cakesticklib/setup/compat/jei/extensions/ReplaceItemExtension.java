@@ -41,9 +41,6 @@ public class ReplaceItemExtension extends CraftingExtensionHandler<ReplaceItemRe
 
     private final Map<Identifier, Map<Integer, Rect2i>> recipes = new HashMap<>();
 
-    // TODO JEI ReplaceItem Extencion
-    // probably there is another way to make it without rebuild entirely but i
-    // need to find out
     @Override
     public void setRecipe(RecipeHolder<ReplaceItemRecipe> r, IRecipeLayoutBuilder builder,
             ICraftingGridHelper helper, IFocusGroup focuses) {
