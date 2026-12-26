@@ -35,32 +35,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 LibEntities.zEntities.getEntries().forEach(e -> addEntityType(e, x.display(e)));
 
                 // jei aliases
-                add(JEIAliasesHelper.Alias.HOPPER, "Hopper");
-                add(JEIAliasesHelper.Alias.REDSTONE_SENSIBLE, "Redstone Sensible");
-                add(JEIAliasesHelper.Alias.REDSTONE_TIMER, "Redstone clock");
-                add(JEIAliasesHelper.Alias.REDSTONE_COMPONENT, "Redstone component");
-
-                add(JEIAliasesHelper.Alias.ENTITY_KILLER, "Entity killer");
-                add(JEIAliasesHelper.Alias.ENTITY_FAKEPLAYER, "FakePlayer");
-                add(JEIAliasesHelper.Alias.ENTITY_MOVER, "Entity Mover");
-
-                add(JEIAliasesHelper.Alias.ITEM_COLLECTOR, "Item Collector");
-                add(JEIAliasesHelper.Alias.BLOCK_BREAKER, "Block Breaker");
-                add(JEIAliasesHelper.Alias.TIMER, "Timer");
-                add(JEIAliasesHelper.Alias.ENERGY_GENERATOR, "Energy Generator");
-                add(JEIAliasesHelper.Alias.ITEM_REPAIRER, "Item Repairer");
-                add(JEIAliasesHelper.Alias.TRASH_CAN, "Trash Can");
-                add(JEIAliasesHelper.Alias.FLUID_BUFFER, "Fluid storage buffer");
-                add(JEIAliasesHelper.Alias.ENERGY_BUFFER, "Energy storage buffer");
-                add(JEIAliasesHelper.Alias.ITEM_BUFFER, "Item storage buffer");
-
-                add(JEIAliasesHelper.Alias.TREE_CUTTER, "Tree cutter");
-                add(JEIAliasesHelper.Alias.TREE_FELLER, "Tree feller");
-                add(JEIAliasesHelper.Alias.DRILL, "Drill");
-                add(JEIAliasesHelper.Alias.MINER, "Miner");
-                add(JEIAliasesHelper.Alias.ETHEREAL, "Ethereal");
-                add(JEIAliasesHelper.Alias.MINING_TOOL, "Mining tool");
-                add(JEIAliasesHelper.Alias.TNT_LIKE, "TNT like");
+                for (var v : JEIAliasesHelper.Alias.values())
+                        add(v.key(), v.traslated());
 
                 // mainly for Item Tooltips
                 add(MODULE_ID + ".hold.shift", "§8Hold [" + TipColors.ITEM_TOOLTIP + "Shift§8] to see more details");
