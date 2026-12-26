@@ -1,5 +1,12 @@
 package com.devdyna.cakesticklib.api.utils;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Stream;
+
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Holder;
@@ -9,8 +16,8 @@ import net.minecraft.core.HolderSet.Named;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +30,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -34,13 +45,6 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-import java.util.stream.Stream;
 
 public class x {
     // Basic Resourcelocation stuff
@@ -715,6 +719,44 @@ public class x {
         }
 
         public static class worldgen {
+
+            public static class structure {
+
+                public static ResourceKey<StructureSet> set(String mod, String path) {
+                    return set(x.rl(mod, path));
+                }
+
+                public static ResourceKey<StructureSet> set(Identifier rl) {
+                    return key(Registries.STRUCTURE_SET, rl);
+                }
+
+                public static ResourceKey<Structure> type(String mod, String path) {
+                    return type(x.rl(mod, path));
+                }
+
+                public static ResourceKey<Structure> type(Identifier rl) {
+                    return key(Registries.STRUCTURE, rl);
+                }
+
+                public static ResourceKey<StructureTemplatePool> templatePool(String mod, String path) {
+                    return templatePool(x.rl(mod, path));
+                }
+
+                public static ResourceKey<StructureTemplatePool> templatePool(Identifier rl) {
+                    return key(Registries.TEMPLATE_POOL, rl);
+                }
+
+                public static final ResourceKey<StructureProcessorList> PROCESSOR_EMPTY = processor(x.mcLoc("empty"));
+
+                public static ResourceKey<StructureProcessorList> processor(String mod, String path) {
+                    return processor(x.rl(mod, path));
+                }
+
+                public static ResourceKey<StructureProcessorList> processor(Identifier rl) {
+                    return key(Registries.PROCESSOR_LIST, rl);
+                }
+            }
+
             public static class biome {
                 public static ResourceKey<BiomeModifier> modifier(String mod, String path) {
                     return modifier(x.rl(mod, path));
