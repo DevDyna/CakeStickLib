@@ -6,7 +6,7 @@ import java.util.function.Function;
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
 
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.config.ModConfig.Type;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec.*;
 
@@ -18,20 +18,18 @@ public class ConfigBuilder {
     private final Map<String, String> chapters = new HashMap<>();
     private final Map<String, ConfigValue<?>> values = new HashMap<>();
 
-    private final Type type;
-    private final String modname;
+    private final String prefix;
 
-    public static ConfigBuilder of(Type type, String mod) {
-        return new ConfigBuilder(type, mod);
+    public static ConfigBuilder of(String mod) {
+        return new ConfigBuilder(mod);
     }
 
-    public ConfigBuilder(Type type, String mod) {
-        this.type = type;
-        this.modname = mod;
+    public ConfigBuilder(String mod) {
+        this.prefix = mod + ".configuration.";
     }
 
     public ConfigBuilder push(String key, String display) {
-        chapters.put(modname + ".configuration." + key, display);
+        chapters.put(prefix + key, display);
         BUILDER.push(key);
         return this;
     }
@@ -41,19 +39,14 @@ public class ConfigBuilder {
         return this;
     }
 
-    public void register(ModContainer c) {
+    public void register(ModConfig.Type type, ModContainer c) {
         c.registerConfig(type, BUILDER.build());
     }
 
-    public <T extends ConfigValue<?>> ConfigBuilder key(
-            String key,
-            String title,
-            String display,
+    public <T extends ConfigValue<?>> ConfigBuilder key(String key, String title, String display,
             Function<ModConfigSpec.Builder, T> builder) {
-
-        titles.put(modname + ".configuration." + key, title);
+        titles.put(prefix + key, title);
         values.put(key, builder.apply(BUILDER.comment(display)));
-
         return this;
     }
 
@@ -83,19 +76,14 @@ public class ConfigBuilder {
         private final Map<String, String> titles;
         private final Map<String, String> chapters;
 
-        Getter(
-                Map<String, ConfigValue<?>> values,
-                Map<String, String> titles,
-                Map<String, String> chapters) {
-
+        Getter(Map<String, ConfigValue<?>> values, Map<String, String> titles, Map<String, String> chapters) {
             this.values = Map.copyOf(values);
             this.titles = Map.copyOf(titles);
             this.chapters = Map.copyOf(chapters);
         }
 
-        @SuppressWarnings("unchecked")
         private <T extends ConfigValue<?>> T get(String key) {
-            ConfigValue<?> value = values.get(key);
+            var value = values.get(key);
 
             if (value == null)
                 throw new IllegalArgumentException("Unknown config key: " + key);

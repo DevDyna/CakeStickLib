@@ -13,14 +13,14 @@ import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
 
 public class Config {
 
-        private static final ConfigBuilder CONFIG = ConfigBuilder.of(ModConfig.Type.SERVER, MODULE_ID);
+        private static final ConfigBuilder CONFIG = ConfigBuilder.of(MODULE_ID);
 
         public static final ConfigBuilder.Getter GETTER;
 
         private static final String LAZINESS = "This config key is mainly used from other mods otherwise it doesn't affect anything\n\n";
 
         public static void register(ModContainer c) {
-                CONFIG.register(c);
+                CONFIG.register(ModConfig.Type.SERVER, c);
         }
 
         static {
