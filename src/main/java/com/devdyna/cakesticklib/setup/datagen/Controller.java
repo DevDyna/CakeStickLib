@@ -9,11 +9,11 @@ import java.util.concurrent.CompletableFuture;
 import com.devdyna.cakesticklib.api.utils.ArrayUtils;
 import com.devdyna.cakesticklib.setup.datagen.client.*;
 import com.devdyna.cakesticklib.setup.datagen.server.*;
-import com.devdyna.cakesticklib.setup.datagen.server.DataAdvancement.DataAdvancementGenerator;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataGenerator.PackGenerator;
+import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -39,7 +39,7 @@ public class Controller {
 
         e.createBlockAndItemTags(DataBlockTag::new, DataItemTag::new);
 
-        v.addProvider(o -> new DataAdvancement(o, pr, List.of(new DataAdvancementGenerator())));
+        v.addProvider(o -> new AdvancementProvider(o, pr, List.of(new DataAdvancement())));
 
         v.addProvider(o -> new LootTableProvider(o, Set.of(), // maybe i will see me here on future , ANYWAY not today!
                 ArrayUtils.concat(List.of(
