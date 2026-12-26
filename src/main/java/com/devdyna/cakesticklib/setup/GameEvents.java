@@ -28,6 +28,7 @@ public class GameEvents {
 
         bus.register(CreativeTab.class);
         bus.addListener(PayloadRegistry::register);
+        bus.addListener(BlockEntityTypeModifiers::register);
     }
 
 }

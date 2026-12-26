@@ -19,5 +19,6 @@ public class RegistryHub {
                 LibContainer.register(bus);
                 LibFluids.register(bus);
                 LibEntities.register(bus);
+                LibBlockEntities.register(bus);
         }
 }
